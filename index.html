@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Souvea – Ein Löffel am Morgen. Für mehr Kraft im Alltag.</title>
 <meta name="description" content="Souvea ist Kreatin, endlich für Frauen gedacht: ein Löffel am Morgen mit Kreatin-Monohydrat, Vitamin B6, B12, Pantothensäure und Vitamin D3. Für mehr Kraft im Alltag – damit du souverän bleibst.">
-<meta name="theme-color" content="#FCF9F5">
+<meta name="theme-color" content="#FAF9F7">
 <meta name="robots" content="noindex, nofollow">
 
 <!-- Open Graph -->
@@ -71,58 +71,61 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* ===========================================================================
    1. DESIGN TOKENS
    =========================================================================== */
 :root{
-  /* --- Farbe: warme, ruhige Palette. Bewusst NICHT die Glow25-Palette.
-         Leitfrage aus dem Brief: „Würde sie es neben die Kaffeemaschine
-         stellen, ohne es zu verstecken?" --- */
-  --sv-paper:      #FCF9F5;   /* Seitenhintergrund */
+  /* --- Farbe: Palette nach dem Vorbild rituals.com.
+         Von der Produktseite abgemessen: Creme #FAF9F7, Tinte #1A1919,
+         Taupe #816356 (Vortitel und Textlinks), Salbei #E2EAD7 (Plaketten),
+         Sekundaertext #666666, Haarlinie rgba(26,25,25,.16). --- */
+  --sv-paper:      #FAF9F7;   /* Seitenhintergrund */
   --sv-shell:      #FFFFFF;   /* Karten */
-  --sv-linen:      #F5EFE6;   /* alternierende Sektion */
-  --sv-sand:       #E9DECD;   /* Flächen, Fills */
-  --sv-border:     #E0D4C2;
-  --sv-border-soft:#EDE4D7;
+  --sv-linen:      #F6F4F2;   /* alternierende Sektion */
+  --sv-sand:       #F1EDE9;   /* Flaechen, Fills */
+  --sv-border:     rgba(26,25,25,.16);
+  --sv-border-soft:rgba(26,25,25,.10);
 
-  --sv-ink:        #2A2420;   /* Headlines */
-  --sv-ink-deep:   #1C1714;   /* dunkle Sektion */
-  --sv-text:       #4A423B;   /* Body   — 8.9:1 auf paper */
-  --sv-muted:      #6E6258;   /* Sekundär — 5.1:1 auf paper */
+  --sv-ink:        #1A1919;   /* Headlines — 16,7:1 auf Creme */
+  --sv-ink-deep:   #1A1919;   /* dunkle Sektion */
+  --sv-text:       #1A1919;   /* Body — Rituals schreibt im vollen Ton */
+  --sv-muted:      #666666;   /* Sekundaer — 5,5:1 auf Creme */
 
-  --sv-clay:       #9E4F2E;   /* Akzente: Eyebrow, Marker, Nummern */
-  --sv-cta:        #473434;   /* Buttons — weiß darauf 11.6:1 */
-  --sv-cta-deep:   #352525;   /* Button hover */
-  --sv-clay-deep:  #803F24;   /* CTA hover */
-  --sv-clay-soft:  #F3E4DB;   /* CTA-Tint */
-  --sv-sage:       #4F6150;   /* Wissenschaft / Fakten */
-  --sv-sage-soft:  #E7EDE6;
-  --sv-gold:       #E8A317;   /* Sterne — warmes Gelbgold */
-  --sv-green:      #2C6E49;   /* Häkchen, Ersparnis */
-  --sv-red:        #9B1B2E;   /* Streichpreis, Verknappung */
+  --sv-clay:       #816356;   /* Taupe: Vortitel, Nummern, Textlinks — 5,2:1 */
+  --sv-cta:        #1A1919;   /* Knoepfe — Weiss darauf 17,5:1 */
+  --sv-cta-deep:   #453F3F;   /* Knopf beim Hover */
+  --sv-clay-deep:  #6B5248;
+  --sv-clay-soft:  #F1EBE7;
+  --sv-sage:       #816356;   /* Wissenschaft / Fakten */
+  --sv-sage-soft:  #E2EAD7;   /* Salbei — die eine Farbe der Vorlage */
+  --sv-gold:       #816356;   /* Sterne im Taupe, nicht in Gold */
+  --sv-green:      #1A1919;   /* Haekchen, Ersparnis */
+  --sv-red:        #8C3A2E;   /* Streichpreis, Verknappung */
 
-  --sv-apricot:    #D9A183;   /* Hero-Akzent — Ink darauf 6.5:1 */
-  --sv-apricot-dp: #C0805F;
-  /* Angebotsleiste: dunkles Braun mit Gold, aus der Vorlage des Kunden
-     abgemessen. Gold auf Braun ergibt 8,0:1 — deutlich über AA. */
-  --sv-annbar:     #493334;
-  --sv-annbar-ink: #E7D69B;
-  --sv-honey:      #F7E9D8;   /* Preisbox im Angebot */
-  --sv-sand-deep:  #CDBB98;   /* Pille der Neben-Pakete */
-  --sv-annbar-sub: #E7D69B;
-  --sv-hero-bg:    #241D18;   /* dunkler Hero */
+  --sv-apricot:    #EFE7E2;   /* Marker, Hero-Pille */
+  --sv-apricot-dp: #816356;
+  /* Angebotsleiste: Tinte mit Weiss, wie die Versandleiste bei Rituals. */
+  --sv-annbar:     #1A1919;
+  --sv-annbar-ink: #FFFFFF;
+  --sv-honey:      #F6F4F2;   /* Preisbox im Angebot */
+  --sv-sand-deep:  #E2EAD7;   /* Plakette der Pakete — Salbei */
+  --sv-annbar-sub: #FFFFFF;
+  --sv-hero-bg:    #1A1919;
   --sv-hero-surf:  rgba(255,255,255,.055);
 
   --sv-on-clay:    #FFFFFF;
-  --sv-on-ink:     #F7F1E8;
-  --sv-on-ink-mut: #BCAE9E;
+  --sv-on-ink:     #FFFFFF;
+  --sv-on-ink-mut: #CCCCCC;   /* 10,9:1 auf Tinte — Rituals' Ton auf Dunkel */
 
-  /* --- Typografie --- */
-  --sv-font-head: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sv-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* --- Typografie ---
+     Rituals setzt ClassGarmnd BT (eine Garamond) fuer alles Gesetzte und
+     Scala Sans Pro fuer Fliesstext und Versalien. EB Garamond und
+     Source Sans 3 sind die frei verfuegbaren Verwandten. --- */
+  --sv-font-head: "EB Garamond", "ClassGarmnd BT", Garamond, "Times New Roman", serif;
+  --sv-font-body: "Source Sans 3", "Scala Sans Pro", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 
   --sv-step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --sv-step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
@@ -138,17 +141,19 @@
   --space-sm:  20px;
   --space-md:  32px;
   --space-lg:  48px;
-  --space-xl:  72px;
-  --space-2xl: 96px;
+  --space-xl:  clamp(72px, 9vw, 112px);   /* Rituals setzt auf dem Schirm 96-120px */
+  --space-2xl: clamp(96px, 12vw, 144px);
 
-  --sv-radius-sm: 8px;
-  --sv-radius:    14px;
-  --sv-radius-lg: 22px;
-  --sv-radius-pill: 999px;
+  /* Rituals rundet fast nichts: 925 Elemente mit 0px, 247 mit 2px. */
+  --sv-radius-sm: 2px;
+  --sv-radius:    2px;
+  --sv-radius-lg: 2px;
+  --sv-radius-pill: 2px;
 
-  --sv-shadow-sm: 0 1px 2px rgba(42,36,32,.05), 0 2px 8px rgba(42,36,32,.04);
-  --sv-shadow:    0 2px 4px rgba(42,36,32,.05), 0 10px 28px rgba(42,36,32,.07);
-  --sv-shadow-lg: 0 4px 10px rgba(42,36,32,.06), 0 24px 60px rgba(42,36,32,.10);
+  /* Keine Schatten: Flaechen stehen auf Haarlinien. */
+  --sv-shadow-sm: none;
+  --sv-shadow:    none;
+  --sv-shadow-lg: none;
 
   --sv-maxw: 1140px;
   --sv-maxw-narrow: 760px;
@@ -350,9 +355,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
   /* Derselbe warme Schimmer wie im Hero. Der Verlauf ist vertikal stark
      gestreckt, weil die Leiste nur rund 50px hoch ist — so zeigt sie
      denselben Ausschnitt der Tönung statt eines winzigen Flecks. */
-  background:
-    radial-gradient(110% 900% at 88% -60%, #F8EADE 0%, rgba(248,234,222,0) 62%),
-    var(--sv-paper);
+  background:var(--sv-paper);
   display:grid; place-items:center;
   padding:18px clamp(16px,4vw,32px) 16px;
 }
@@ -391,7 +394,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
   .annbar__sub,
   .offer__bf b,
   .offer__bf span{
-    background-image:linear-gradient(100deg,#C9A861 0%,#E7D69B 45%,#F7EFD2 100%);
+    background-image:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 100%);
     background-clip:text; -webkit-background-clip:text;
     color:transparent; -webkit-text-fill-color:transparent;
   }
@@ -426,9 +429,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
    7. HERO
    =========================================================================== */
 .hero{
-  background:
-    radial-gradient(110% 70% at 88% -8%, #F8EADE 0%, rgba(248,234,222,0) 62%),
-    var(--sv-paper);
+  background:var(--sv-paper);
   color:var(--sv-text);
   padding-block:var(--space-md) var(--space-xl);
 }
@@ -464,7 +465,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
 .hero h1 em{
   font-style:italic; color:var(--sv-clay);
   text-decoration:underline; text-decoration-thickness:2px;
-  text-underline-offset:6px; text-decoration-color:rgba(158,79,46,.38);
+  text-underline-offset:6px; text-decoration-color:transparent;
 }
 .hero h1 sup{ color:var(--sv-muted); }
 
@@ -636,7 +637,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
   position:static; transform:none;
   display:block; width:-moz-max-content; width:max-content;
   max-width:100%; margin:0 auto 16px;
-  background:var(--sv-ink); color:#FFFEFD;
+  background:var(--sv-ink); color:#FFFFFF;
 }
 
 .offer__name{
@@ -674,7 +675,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
 .shots__dots{
   position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
   display:flex; gap:7px; padding:6px 9px;
-  background:rgba(43,33,28,.42); border-radius:999px;
+  background:rgba(26,25,25,.5); border-radius:999px;
   backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
 }
 .shots__dot{
@@ -691,7 +692,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
   display:none; place-items:center;
   width:34px; height:34px; padding:0;
   border:1px solid var(--sv-border); border-radius:50%;
-  background:rgba(253,250,245,.9); color:var(--sv-ink);
+  background:rgba(250,249,247,.94); color:var(--sv-ink);
   font-size:15px; line-height:1; cursor:pointer;
   box-shadow:var(--sv-shadow-sm);
 }
@@ -811,7 +812,7 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
 .review__verified{
   display:inline-flex; align-items:center; gap:6px;
   font-size:.75rem; font-weight:600; color:var(--sv-green);
-  background:#E8F1EA; border-radius:var(--sv-radius-pill); padding:3px 10px;
+  background:var(--sv-sage-soft); border-radius:var(--sv-radius-pill); padding:3px 10px;
 }
 .review h3{ font-size:var(--sv-step-1); margin:0; }
 .review p{ margin:0; font-size:var(--sv-step--1); line-height:1.65; }
@@ -857,7 +858,7 @@ table.cmp thead th:nth-child(2){
   hyphens:auto; overflow-wrap:break-word;
 }
 table.cmp tbody td:first-of-type{
-  background:#FAF6EF; color:var(--sv-ink); font-weight:700;
+  background:var(--sv-sand); color:var(--sv-ink); font-weight:700;
 }
 /* Rechte Spalte: der uebliche Weg, bewusst zurueckgenommen */
 table.cmp thead th:nth-child(3){
@@ -944,7 +945,7 @@ table.cmp thead th:nth-child(3){
 .stickycta .btn{
   width:100%; max-width:420px; min-height:52px;
   pointer-events:auto;
-  box-shadow:0 6px 24px rgba(42,36,32,.28);   /* hebt ihn vom Inhalt ab */
+  box-shadow:0 6px 24px rgba(26,25,25,.26);   /* hebt ihn vom Inhalt ab */
 }
 /* Kein Polster: die Leiste liegt bewusst ueber dem Seitenende und
    verdeckt dort den unteren Rand des Footers. */
@@ -1001,7 +1002,7 @@ table.cmp thead th:nth-child(3){
   background:var(--sv-shell);
   border:1px solid var(--sv-border);
   border-radius:var(--sv-radius);
-  box-shadow:0 10px 40px rgba(42,36,32,.22);
+  box-shadow:0 10px 40px rgba(26,25,25,.20);
   padding:clamp(18px,4vw,24px);
   max-height:calc(100dvh - 48px); overflow-y:auto;   /* kleine Displays: Karte scrollt */
   transform:translateY(16px); opacity:0;
@@ -1059,6 +1060,158 @@ body.has-cbanner .stickycta{ transform:translateY(110%); }
   border-radius:var(--sv-radius-pill); padding:8px 16px;
   font-family:var(--sv-font-body); font-size:.8125rem; font-weight:600;
 }
+
+/* ===========================================================================
+   26. LOOK & FEEL NACH RITUALS
+   ---------------------------------------------------------------------------
+   Reine Gestaltungsebene — kein Text, keine Struktur wird veraendert.
+   Von der Produktseite „The Ritual of Mehr Foaming Shower Gel" abgenommen:
+
+     1. Alles Gesetzte steht in der Garamond, Schnitt 400, mit viel Durchschuss
+        (32px auf 24px, 40px auf 32px) und ohne Sperrung. Keine Fettung.
+     2. Der Vortitel ist ebenfalls Garamond — 14px, 2px gesperrt, Versalien,
+        im Taupe #816356. Das ist Rituals' Erkennungszeichen.
+     3. Knoepfe: Tinte #1A1919, Weiss, 14px, 2px gesperrt, Versalien, 48px
+        hoch, 2px Radius, eine Kante in derselben Farbe, kein Schatten.
+     4. Zweitrangige Handlungen sind keine Knoepfe, sondern unterstrichene
+        Textlinks im Taupe.
+     5. Plaketten tragen das Salbei #E2EAD7 mit dunkler Schrift, 2px Radius.
+   =========================================================================== */
+
+/* 26.1 Radius: 2px statt der runden Ecken ------------------------------- */
+.hl{ border-radius:2px; }
+.offer__flag,.offer__shot,.offer__price{ border-radius:2px; }
+/* Rund bleiben nur die Dinge, die bei Rituals auch rund sind:
+   Galeriepfeile, Punkte und Portraets. */
+
+/* 26.2 Garamond: ein Schnitt, viel Durchschuss, keine Sperrung ---------- */
+h1,h2,h3,h4,
+.offer__name,.offer__big,.tester blockquote,.faq summary,.cbanner__title,
+.offer-garantie h3,.annbar__sub,.offer__bf span,.logo__word,
+table.cmp thead th:nth-child(2){
+  font-weight:400;
+  letter-spacing:0;
+}
+h1,h2{ line-height:1.2; }
+h3,h4{ line-height:1.3; }
+.hero h1{ font-weight:400; line-height:1.18; }
+.logo__word{ letter-spacing:.24em; }
+body{ line-height:1.55; }                /* Rituals setzt 16px auf 24px */
+strong{ font-weight:600; }
+
+/* 26.3 Vortitel: Garamond, gesperrt, Taupe — das Erkennungszeichen ------ */
+.eyebrow{
+  font-family:var(--sv-font-head);
+  font-size:14px; font-weight:400; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--sv-clay);
+}
+.eyebrow::before{ display:none; }        /* Rituals setzt keinen Zierstrich */
+.reason__num{
+  font-family:var(--sv-font-head);
+  font-size:14px; font-weight:400; letter-spacing:.14em; color:var(--sv-clay);
+}
+
+/* 26.4 Mikrotypografie in der Grotesk ----------------------------------- */
+.offer__plabel,.offer__meta,.offer-or,.annbar__label,.offer__bf b,.offer__flag{
+  font-family:var(--sv-font-body);
+  font-weight:400; letter-spacing:.14em; text-transform:uppercase;
+}
+.offer__meta{ color:var(--sv-muted); }
+.offer-or{ color:var(--sv-muted); letter-spacing:.2em; text-transform:uppercase; }
+
+/* 26.5 Knoepfe ---------------------------------------------------------- */
+.btn{
+  min-height:48px; padding:14px 24px;
+  border-radius:2px;
+  font-family:var(--sv-font-body);
+  font-size:14px; font-weight:400; letter-spacing:.14em; text-transform:uppercase;
+  box-shadow:none;
+}
+.btn .arr{ display:none; }               /* Rituals setzt keine Pfeile im Knopf */
+.btn--primary,.btn--hero{
+  background:var(--sv-cta); color:#FFFFFF; border-color:var(--sv-cta);
+  box-shadow:none;
+}
+.btn--primary:hover,.btn--hero:hover{
+  background:var(--sv-cta-deep); border-color:var(--sv-cta-deep); color:#FFFFFF;
+  transform:none; box-shadow:none;
+}
+.btn--primary:active,.btn--hero:active{ transform:none; }
+.btn--ghost{ background:transparent; color:var(--sv-ink); border-color:var(--sv-ink); }
+.btn--ghost:hover{ background:var(--sv-ink); color:#FFFFFF; border-color:var(--sv-ink); }
+.offer .btn{ font-size:13px; letter-spacing:.12em; font-weight:400; }
+@media (max-width:360px){ .offer .btn{ font-size:12px; letter-spacing:.08em; } }
+
+/* 26.6 Zweitrangige Wege sind Textlinks im Taupe ------------------------ */
+a{ color:var(--sv-clay); text-underline-offset:4px; }
+.cbanner__link{ color:var(--sv-clay); }
+.cbanner__link:hover{ color:var(--sv-ink); }
+
+/* 26.7 Kopf und Hero ---------------------------------------------------- */
+.brandbar{ border-bottom:1px solid var(--sv-border-soft); }
+/* Die zweite Zeile steht aufrecht im Taupe statt kursiv unterstrichen. */
+.hero h1 em{ font-style:normal; color:var(--sv-clay); text-decoration:none; }
+.hero__pill{ background:var(--sv-apricot); color:var(--sv-ink); font-weight:400; }
+.hero__rule{ border-left:1px solid var(--sv-border); padding-left:20px; }
+.hero__box{ background:var(--sv-ink); border-color:var(--sv-ink); color:#FFFFFF; }
+.hero__box strong{ color:#FFFFFF; }
+
+/* 26.8 Angebot ---------------------------------------------------------- */
+.offer--hero{ border:1px solid var(--sv-ink); }
+/* Plaketten im Salbei, dem einen Farbakzent der Vorlage. */
+.offer__flag{ background:var(--sv-sage-soft); color:var(--sv-ink); font-size:11px; }
+.offer--hero .offer__flag{ background:var(--sv-ink); color:#FFFFFF; }
+.offer__price{ background:var(--sv-honey); }
+.offer__plabel{ color:var(--sv-muted); font-size:11px; }
+.offer__big{ font-family:var(--sv-font-head); font-weight:400; letter-spacing:0; }
+.offer__save{ color:var(--sv-ink); font-weight:600; letter-spacing:0; }
+.offer__shot{ background:var(--sv-linen); }
+.shots__nav{ background:rgba(250,249,247,.94); color:var(--sv-ink); }
+
+/* 26.9 Bewertungen, Vergleich, FAQ -------------------------------------- */
+.stars{ color:var(--sv-gold); }
+.review__verified{
+  background:var(--sv-sage-soft); color:var(--sv-ink);
+  border-radius:2px; font-weight:400; letter-spacing:.02em;
+}
+table.cmp thead th:nth-child(2){ background:var(--sv-sage-soft); color:var(--sv-ink); }
+table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
+.faq details{ border-color:var(--sv-border-soft); }
+.faq summary::after{ border-right-color:var(--sv-ink); border-bottom-color:var(--sv-ink); }
+
+/* 26.10 Marker in Ueberschriften: ruhige Tonflaeche, kein Stift --------- */
+/* Rituals hebt in Ueberschriften nichts mit einer Flaeche hervor — die
+   Garamond traegt die Zeile allein. Die Betonung bleibt erhalten, aber nur
+   noch als Farbwechsel ins Taupe, genau wie in der Hero-Zeile. */
+.hl{
+  font-style:normal;
+  background:none; color:var(--sv-clay);
+  padding:0;
+}
+.marked{ line-height:1.2; }
+/* „Das Angebot" steht aufrecht, wie jede Ueberschrift bei Rituals. */
+.h-script{ font-style:normal; font-weight:400; color:var(--sv-ink); }
+
+/* 26.11 Bilder stehen randlos --------------------------------------------
+   Rituals umrandet kein Produktbild; es laeuft bis an die eigene Kante. */
+.heroshot,.sectionshot{ border:0; border-radius:0; }
+.offer__shot{ border:0; }
+.pphoto{ box-shadow:none; }
+
+/* 26.12 Flaechen mit Icon ----------------------------------------------- */
+.guarantee__ico,.offer-garantie__ico{ background:var(--sv-sand); color:var(--sv-ink); }
+
+/* 26.13 Mitlaufender CTA -------------------------------------------------
+   Knopf und Fussbereich tragen beide die Tinte. Ein heller Ring haelt den
+   Knopf sichtbar, sobald er ueber dem dunklen Fuss steht; auf hellem Grund
+   faellt der Ring nicht auf. */
+.stickycta .btn{
+  box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 6px 24px rgba(26,25,25,.26);
+}
+
+/* 26.14 Fokus und Fuss -------------------------------------------------- */
+:focus-visible{ outline:2px solid var(--sv-ink); outline-offset:3px; border-radius:2px; }
+.sitefoot a{ color:#FFFFFF; }
 </style>
 </head>
 
