@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souvea – Ein Löffel am Morgen. Für mehr Kraft im Alltag.</title>
+<meta name="description" content="Souvea ist Kreatin, endlich für Frauen gedacht: ein Löffel am Morgen mit Kreatin-Monohydrat, Vitamin B6, B12, Pantothensäure und Vitamin D3. Für mehr Kraft im Alltag – damit du souverän bleibst.">
+<meta name="theme-color" content="#FCF9F5">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Souvea">
+<meta property="og:title" content="Souvea – Ein Löffel am Morgen. Für mehr Kraft im Alltag.">
+<meta property="og:description" content="Kreatin, endlich für Frauen gedacht. Ein Löffel am Morgen mit Kreatin, B6, B12, Pantothensäure und D3 – für mehr Kraft im Alltag.">
+<!-- TODO vor Launch: og:image, og:url und canonical auf die finale URL setzen. -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!--
+  ============================================================================
+  SOUVEA — SALESPAGE (Struktur nach dem Glow25-Energy-Vorbild)
+  ============================================================================
+
+  AUFBAU / SECTION ORDER
+    01  Announcement-Bar + Countdown
+    02  Hero (Headline, Benefits, CTA, Produktvisual)
+    03  Erfahrungsberichte von Kundinnen
+    05  Warum es wirkt – 3 Gründe
+    08  Das Angebot – 3 Pakete
+    09  Erfahrungen – 4 ausführliche Bewertungen
+    14  Vergleich – Souvea vs. der übliche Weg
+    17  Garantie – „Bis zu 60 Tage"
+    18  FAQ
+    19  Fußnoten (EFSA-Claims) + Footer
+
+  ---------------------------------------------------------------------------
+  !! PLATZHALTER — VOR LAUNCH ERSETZEN !!
+  ---------------------------------------------------------------------------
+  Alles, was noch belegt oder eingesetzt werden muss, trägt das Attribut
+  data-ph. Rufe die Seite mit  ?ph=1  auf (z. B. souvea-salespage.html?ph=1),
+  dann werden ALLE Platzhalter gelb markiert und oben erscheint ein Zähler.
+
+  Betroffen sind:
+    • Preise, Dosierungen, Portionsmengen, Nährwerte / % NRV
+    • Alle Zitate, Namen und Altersangaben von Kundinnen
+    • Die Profilfotos in assets/person-*.jpg: nur mit schriftlicher
+      Einwilligung der abgebildeten Person veröffentlichen, und nur zu
+      einer Aussage, die diese Person wirklich getroffen hat
+    • Alle Zahlen zum Social Proof (Kundinnenzahl, Sterne-Schnitt,
+      „X Kundinnen haben gespart", „X aktive Warenkörbe")
+    • Der Countdown (Angebotsende) — aktuell technisch: Mitternacht heute
+    • Studienzahlen und wissenschaftliche Angaben → Quelle hinterlegen
+    • Checkout-Links (href="#offer" → echte Cart-/Checkout-URLs)
+    • E-Mail-Adresse, Impressum, Datenschutz, AGB
+    • Bewertungsportal-Widget (Trusted Shops o. ä.) — die Badges hier sind
+      MARKENNEUTRALE Platzhalter. Bitte das offizielle Widget des Anbieters
+      einbinden, keine nachgebauten Fremdmarken-Logos verwenden.
+    • Produktfotos — das Visual ist ein SVG-Mockup, kein Produktfoto.
+
+  RECHTLICHER HINWEIS
+    Die Fußnoten *–⁷ enthalten ausschließlich in der EU zugelassene
+    Health Claims (VO (EG) Nr. 1924/2006). Jede Aussage im Text ist an eine
+    dieser Fußnoten gebunden. Neue Wirkaussagen bitte nur mit zugelassenem
+    Claim ergänzen. Bewertungen dürfen nur mit echten, überprüfbaren
+    Kundenstimmen veröffentlicht werden (UWG / Omnibus-Richtlinie); gleiches
+    gilt für Countdown und „aktive Warenkörbe" — eine Verknappung muss echt
+    sein, sonst ist sie irreführend.
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================================
+   1. DESIGN TOKENS
+   =========================================================================== */
+:root{
+  /* --- Farbe: warme, ruhige Palette. Bewusst NICHT die Glow25-Palette.
+         Leitfrage aus dem Brief: „Würde sie es neben die Kaffeemaschine
+         stellen, ohne es zu verstecken?" --- */
+  --sv-paper:      #FCF9F5;   /* Seitenhintergrund */
+  --sv-shell:      #FFFFFF;   /* Karten */
+  --sv-linen:      #F5EFE6;   /* alternierende Sektion */
+  --sv-sand:       #E9DECD;   /* Flächen, Fills */
+  --sv-border:     #E0D4C2;
+  --sv-border-soft:#EDE4D7;
+
+  --sv-ink:        #2A2420;   /* Headlines */
+  --sv-ink-deep:   #1C1714;   /* dunkle Sektion */
+  --sv-text:       #4A423B;   /* Body   — 8.9:1 auf paper */
+  --sv-muted:      #6E6258;   /* Sekundär — 5.1:1 auf paper */
+
+  --sv-clay:       #9E4F2E;   /* Akzente: Eyebrow, Marker, Nummern */
+  --sv-cta:        #473434;   /* Buttons — weiß darauf 11.6:1 */
+  --sv-cta-deep:   #352525;   /* Button hover */
+  --sv-clay-deep:  #803F24;   /* CTA hover */
+  --sv-clay-soft:  #F3E4DB;   /* CTA-Tint */
+  --sv-sage:       #4F6150;   /* Wissenschaft / Fakten */
+  --sv-sage-soft:  #E7EDE6;
+  --sv-gold:       #E8A317;   /* Sterne — warmes Gelbgold */
+  --sv-green:      #2C6E49;   /* Häkchen, Ersparnis */
+  --sv-red:        #9B1B2E;   /* Streichpreis, Verknappung */
+
+  --sv-apricot:    #D9A183;   /* Hero-Akzent — Ink darauf 6.5:1 */
+  --sv-apricot-dp: #C0805F;
+  /* Angebotsleiste: dunkles Braun mit Gold, aus der Vorlage des Kunden
+     abgemessen. Gold auf Braun ergibt 8,0:1 — deutlich über AA. */
+  --sv-annbar:     #493334;
+  --sv-annbar-ink: #E7D69B;
+  --sv-honey:      #F7E9D8;   /* Preisbox im Angebot */
+  --sv-sand-deep:  #CDBB98;   /* Pille der Neben-Pakete */
+  --sv-annbar-sub: #E7D69B;
+  --sv-hero-bg:    #241D18;   /* dunkler Hero */
+  --sv-hero-surf:  rgba(255,255,255,.055);
+
+  --sv-on-clay:    #FFFFFF;
+  --sv-on-ink:     #F7F1E8;
+  --sv-on-ink-mut: #BCAE9E;
+
+  /* --- Typografie --- */
+  --sv-font-head: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sv-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --sv-step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --sv-step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --sv-step-1:  clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+  --sv-step-2:  clamp(1.3125rem, 1.22rem + 0.45vw, 1.5rem);
+  --sv-step-3:  clamp(1.625rem, 1.45rem + 0.85vw, 2.125rem);
+  --sv-step-4:  clamp(2rem, 1.65rem + 1.7vw, 3rem);
+  --sv-step-5:  clamp(2.375rem, 1.8rem + 2.7vw, 4rem);
+
+  /* --- Abstand: spacious (Density 3/10) --- */
+  --space-2xs: 8px;
+  --space-xs:  12px;
+  --space-sm:  20px;
+  --space-md:  32px;
+  --space-lg:  48px;
+  --space-xl:  72px;
+  --space-2xl: 96px;
+
+  --sv-radius-sm: 8px;
+  --sv-radius:    14px;
+  --sv-radius-lg: 22px;
+  --sv-radius-pill: 999px;
+
+  --sv-shadow-sm: 0 1px 2px rgba(42,36,32,.05), 0 2px 8px rgba(42,36,32,.04);
+  --sv-shadow:    0 2px 4px rgba(42,36,32,.05), 0 10px 28px rgba(42,36,32,.07);
+  --sv-shadow-lg: 0 4px 10px rgba(42,36,32,.06), 0 24px 60px rgba(42,36,32,.10);
+
+  --sv-maxw: 1140px;
+  --sv-maxw-narrow: 760px;
+
+  --sv-dur: 220ms;
+  --sv-ease: cubic-bezier(.22,.61,.36,1);
+
+  /* z-index-Skala */
+  --z-base: 0;
+  --z-sticky: 40;
+  --z-bar: 50;
+  --z-overlay: 100;
+  --z-cookie: 200;
+}
+
+/* ===========================================================================
+   2. RESET & BASIS
+   =========================================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{
+  -webkit-text-size-adjust:100%; scroll-behavior:smooth;
+  --annbar-h:58px;              /* wird per JS auf den echten Wert gesetzt */
+  scroll-padding-top:var(--annbar-h);
+}
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0;
+  background:var(--sv-paper);
+  color:var(--sv-text);
+  font-family:var(--sv-font-body);
+  font-size:var(--sv-step-0);
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{ max-width:100%; height:auto; display:block; }
+h1,h2,h3,h4{
+  font-family:var(--sv-font-head);
+  color:var(--sv-ink);
+  font-weight:500;
+  line-height:1.14;
+  letter-spacing:-.012em;
+  text-wrap:wrap;   /* Zeile füllen statt ausbalancieren */
+  margin:0 0 var(--space-sm);
+}
+h1{ font-size:var(--sv-step-5); }
+h2{ font-size:var(--sv-step-4); }
+h3{ font-size:var(--sv-step-2); }
+h4{ font-size:var(--sv-step-1); }
+p{ margin:0 0 var(--space-sm); max-width:68ch; }
+ul{ margin:0; padding:0; list-style:none; }
+a{ color:var(--sv-clay); text-decoration-thickness:1px; text-underline-offset:3px; }
+strong{ font-weight:600; color:var(--sv-ink); }
+sup{ font-size:.62em; line-height:0; font-weight:600; }
+
+:focus-visible{
+  outline:3px solid var(--sv-clay);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+.skip-link{
+  position:absolute; left:50%; top:0; transform:translate(-50%,-150%);
+  z-index:var(--z-overlay);
+  background:var(--sv-ink); color:var(--sv-on-ink);
+  padding:14px 22px; border-radius:0 0 var(--sv-radius) var(--sv-radius);
+  font-weight:600; text-decoration:none;
+}
+.skip-link:focus{ transform:translate(-50%,0); }
+
+/* ===========================================================================
+   3. LAYOUT-HELFER
+   =========================================================================== */
+.wrap{ width:100%; max-width:var(--sv-maxw); margin-inline:auto; padding-inline:clamp(16px,4vw,32px); }
+.wrap--narrow{ max-width:var(--sv-maxw-narrow); }
+.section{ padding-block:var(--space-xl); }
+.section--tight{ padding-block:var(--space-lg); }
+.section--linen{ background:var(--sv-linen); }
+.section--sand{ background:var(--sv-sand); }
+.center{ text-align:center; }
+.center p{ margin-inline:auto; }
+/* Überschriften brauchen eine begrenzte Zeilenlänge, sonst entsteht bei
+   zeilenfüllendem Umbruch eine sehr lange Zeile mit einem Einzelwort darunter. */
+.center h2{ max-width:680px; margin-inline:auto; }
+.align-left{ text-align:left; }
+.align-left p{ margin-left:0; margin-right:auto; }
+
+.stack-sm > * + *{ margin-top:var(--space-2xs); }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--sv-font-body);
+  font-size:var(--sv-step--1); font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--sv-clay);
+  margin:0 0 var(--space-xs);
+}
+.eyebrow::before{ content:""; width:22px; height:1.5px; background:currentColor; }
+.center .eyebrow::before{ display:none; }
+.lede{ font-size:var(--sv-step-1); color:var(--sv-muted); }
+
+/* Schlanke Sektionsüberschrift: kursive Serife in Apricot, ohne Eyebrow
+   und ohne Marker. Apricot auf Leinen ergibt 2,6:1 — als reine Zier-
+   überschrift vertretbar, solange der Inhalt darunter die Information
+   traegt; fuer AA stattdessen var(--sv-clay) setzen. */
+.h-script{
+  font-style:italic;
+  font-weight:600;
+  font-size:var(--sv-step-4);   /* Startwert, ohne JS auch der Endwert */
+  color:var(--sv-apricot);
+  margin:0;
+  white-space:nowrap;
+}
+/* Messbare Textbreite: das Skript unten zieht die Schriftgroesse so weit,
+   bis dieser Kasten genauso breit ist wie die Plakette darunter. */
+.h-script__fit{ display:inline-block; }
+
+/* Marker-Auszeichnung in Überschriften (Glow25-Prinzip:
+   immer das Entscheidende hervorheben). box-decoration-break:clone
+   gibt jeder Zeile ihr eigenes Kästchen. */
+.hl{
+  font-style:italic;
+  background:var(--sv-apricot);
+  /* Weiß auf #DF967E ergibt 2,4:1 und liegt unter der WCAG-Schwelle.
+     Falls die Titel später barrierefrei sein sollen: color auf
+     var(--sv-ink) setzen (6,2:1) oder --sv-apricot abdunkeln. */
+  color:#FFFFFF;
+  /* Newsreader reserviert viel Platz für Unterlängen, dadurch säße die
+     Schrift bei gleichem Polster optisch zu hoch. Oben mehr, unten weniger
+     gleicht das aus – Unterlängen (g, ß) bleiben trotzdem im Kästchen. */
+  padding:.26em .34em .06em;
+  border-radius:5px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.marked{ line-height:1.48; }
+/* Fester Umbruch nur auf breiten Schirmen. Auf dem Handy wuerde er eine
+   fast leere Zeile erzeugen — dort soll der Text selbst umbrechen. */
+@media (max-width:640px){ .br-wide{ display:none; } }
+.note{ font-size:var(--sv-step--1); color:var(--sv-muted); line-height:1.55; }
+.tnum{ font-variant-numeric:tabular-nums; }
+
+.grid{ display:grid; gap:var(--space-sm); }
+@media (min-width:640px){ .grid--2{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:900px){
+  .grid--3{ grid-template-columns:repeat(3,1fr); }
+  .grid--2-lg{ grid-template-columns:repeat(2,1fr); }
+}
+
+.card{
+  background:var(--sv-shell);
+  border:1px solid var(--sv-border-soft);
+  border-radius:var(--sv-radius-lg);
+  padding:clamp(20px,3vw,30px);
+  box-shadow:var(--sv-shadow-sm);
+}
+
+/* ===========================================================================
+   4. BUTTONS
+   =========================================================================== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:56px; padding:14px 30px;
+  border:1px solid transparent; border-radius:var(--sv-radius-pill);
+  font-family:var(--sv-font-body); font-size:var(--sv-step-0); font-weight:600;
+  text-decoration:none; cursor:pointer; text-align:center;
+  transition:background-color var(--sv-dur) var(--sv-ease),
+             transform var(--sv-dur) var(--sv-ease),
+             box-shadow var(--sv-dur) var(--sv-ease);
+  touch-action:manipulation;
+}
+.btn--primary{ background:var(--sv-cta); color:var(--sv-on-clay); box-shadow:var(--sv-shadow); }
+.btn--primary:hover{ background:var(--sv-cta-deep); transform:translateY(-1px); box-shadow:var(--sv-shadow-lg); }
+.btn--primary:active{ transform:translateY(0) scale(.99); }
+.btn--ghost{ background:transparent; color:var(--sv-ink); border-color:var(--sv-border); }
+.btn--ghost:hover{ background:var(--sv-shell); border-color:var(--sv-ink); }
+.btn--full{ width:100%; }
+.btn .arr{ transition:transform var(--sv-dur) var(--sv-ease); }
+.btn:hover .arr{ transform:translateX(4px); }
+@media (prefers-reduced-motion: reduce){
+  .btn,.btn .arr{ transition:none; }
+  .btn--primary:hover{ transform:none; }
+  .btn:hover .arr{ transform:none; }
+}
+
+.cta-block{ margin-top:var(--space-md); display:flex; flex-direction:column; align-items:center; gap:var(--space-2xs); }
+.cta-block .note{ text-align:center; }
+
+/* ===========================================================================
+   5. ANNOUNCEMENT-BAR + COUNTDOWN
+   =========================================================================== */
+/* Markenleiste ganz oben: Logo auf Creme, darunter die Angebotsleiste
+   (Aufbau wie bei Glow25). */
+.brandbar{
+  /* Derselbe warme Schimmer wie im Hero. Der Verlauf ist vertikal stark
+     gestreckt, weil die Leiste nur rund 50px hoch ist — so zeigt sie
+     denselben Ausschnitt der Tönung statt eines winzigen Flecks. */
+  background:
+    radial-gradient(110% 900% at 88% -60%, #F8EADE 0%, rgba(248,234,222,0) 62%),
+    var(--sv-paper);
+  display:grid; place-items:center;
+  padding:18px clamp(16px,4vw,32px) 16px;
+}
+.brandbar__logo{ display:block; width:clamp(89px,18vw,112px); height:auto; }
+
+.annbar{
+  background:var(--sv-annbar); color:var(--sv-annbar-ink);
+  font-size:var(--sv-step--1);
+  /* Bleibt beim Scrollen oben stehen. Die Hoehe wandert in --annbar-h,
+     damit Sprungmarken wie #offer nicht unter der Leiste landen. */
+  position:sticky; top:0; z-index:var(--z-bar);
+}
+.annbar__inner{
+  display:flex; align-items:center; justify-content:center;
+  gap:var(--space-xs); padding-block:10px; text-align:center;
+}
+.annbar__copy{ line-height:1.3; }
+/* Wie das Aktionsbanner in der Angebotskarte: Versalien oben,
+   darunter die Serifenschrift. */
+.annbar__label{
+  display:block; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--sv-annbar-ink); white-space:nowrap;
+}
+.annbar__sub{
+  display:block; font-family:var(--sv-font-head); font-size:1.05em;
+  font-weight:500; color:var(--sv-annbar-sub);
+}
+
+/* Goldverlauf in der Schrift: links mattes Altgold, nach rechts hin heller.
+   Die einfarbigen Regeln oben bleiben als Rueckfall stehen, falls ein
+   Browser background-clip:text nicht kann. Beide Enden sind bewusst hell
+   genug gewaehlt: #C9A861 auf dem Braun ergibt 4,9:1, #F7EFD2 10,8:1 —
+   der Verlauf bleibt damit auf ganzer Laenge ueber der WCAG-Schwelle. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .annbar__label,
+  .annbar__sub,
+  .offer__bf b,
+  .offer__bf span{
+    background-image:linear-gradient(100deg,#C9A861 0%,#E7D69B 45%,#F7EFD2 100%);
+    background-clip:text; -webkit-background-clip:text;
+    color:transparent; -webkit-text-fill-color:transparent;
+  }
+}
+/* Im Kontrastmodus des Betriebssystems zaehlt die Systemfarbe, nicht Gold. */
+@media (forced-colors: active){
+  .annbar__label,
+  .annbar__sub,
+  .offer__bf b,
+  .offer__bf span{ background-image:none; color:CanvasText; -webkit-text-fill-color:currentColor; }
+}
+
+/* ===========================================================================
+   6. KOPF / LOGO
+   =========================================================================== */
+.masthead{
+  position:relative; z-index:var(--z-sticky);
+  border-bottom:1px solid var(--sv-border-soft);
+  background:var(--sv-paper);
+}
+.masthead__inner{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); padding-block:16px; }
+.logo{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--sv-ink); }
+.logo__mark{ flex:0 0 auto; }
+.logo__word{
+  font-family:var(--sv-font-head); font-size:1.4rem; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; line-height:1;
+}
+.masthead__trust{ font-size:var(--sv-step--1); color:var(--sv-muted); display:none; }
+@media (min-width:720px){ .masthead__trust{ display:block; } }
+
+/* ===========================================================================
+   7. HERO
+   =========================================================================== */
+.hero{
+  background:
+    radial-gradient(110% 70% at 88% -8%, #F8EADE 0%, rgba(248,234,222,0) 62%),
+    var(--sv-paper);
+  color:var(--sv-text);
+  padding-block:var(--space-md) var(--space-xl);
+}
+
+/* Mobil: Text A -> Bildblock -> Benefits/CTA (wie im Vorbild).
+   Ab 1000px: Textspalte links (A ueber B), Bildblock rechts daneben. */
+.hero__grid{ display:grid; gap:var(--space-md); align-items:start; }
+@media (min-width:1000px){
+  .hero__grid{
+    grid-template-columns:1.02fr .98fr;
+    grid-template-areas:"a img" "b img";
+    column-gap:var(--space-xl); row-gap:var(--space-md);
+  }
+  .hero__a{ grid-area:a; }
+  .hero__b{ grid-area:b; }
+  .hero__grid .heroshot{ grid-area:img; align-self:center; }
+}
+
+/* Social-Proof-Pille ueber der Headline */
+.hero__pill{
+  display:inline-block;
+  background:var(--sv-apricot); color:var(--sv-ink);
+  border-radius:var(--sv-radius); padding:11px 18px;
+  font-size:var(--sv-step--1); font-weight:600; line-height:1.4;
+  margin:0 0 var(--space-sm); max-width:48ch;
+}
+
+/* Headline: Serif, zweite Zeile kursiv + unterstrichen in Clay */
+.hero h1{
+  color:var(--sv-ink); margin-bottom:var(--space-sm);
+  line-height:1.1; font-weight:600;   /* kräftiger als die Section-Titel */
+}
+.hero h1 em{
+  font-style:italic; color:var(--sv-clay);
+  text-decoration:underline; text-decoration-thickness:2px;
+  text-underline-offset:6px; text-decoration-color:rgba(158,79,46,.38);
+}
+.hero h1 sup{ color:var(--sv-muted); }
+
+/* Zitat-Balken */
+.hero__rule{
+  border-left:3px solid var(--sv-apricot-dp);
+  padding:2px 0 2px 16px; margin:0 0 var(--space-sm);
+  font-size:var(--sv-step-1); color:var(--sv-text); max-width:50ch;
+}
+.hero__rule strong{ color:var(--sv-ink); }
+
+/* Eingerahmter Angebotssatz */
+/* Aktionskasten dunkel, in demselben Braun wie die Angebotsleiste oben —
+   so gehoeren Leiste und Kasten sichtbar zur selben Aktion.
+   Leinen auf Braun ergibt 9,8:1, Gold auf Braun 8,0:1. */
+.hero__box{
+  background:var(--sv-annbar);
+  border:1px solid var(--sv-annbar);
+  border-radius:var(--sv-radius);
+  padding:16px 20px; margin:0 0 var(--space-md);
+  font-size:var(--sv-step-0); color:var(--sv-linen); max-width:56ch;
+  box-shadow:var(--sv-shadow-sm);
+}
+.hero__box strong{ color:var(--sv-annbar-ink); }
+
+/* Benefit-Liste mit duennen Outline-Icons */
+.benefits{ margin:0 0 var(--space-md); display:grid; gap:14px; }
+.benefits li{ display:grid; grid-template-columns:26px 1fr; gap:14px; align-items:start; }
+.benefits .ico{ color:var(--sv-clay); margin-top:2px; }
+.benefits b{ color:var(--sv-ink); font-weight:600; }
+.benefits span{ color:var(--sv-text); }
+
+/* Hero-CTA: Clay mit Versalien-Look */
+.btn--hero{
+  background:var(--sv-cta); color:var(--sv-on-clay);
+  letter-spacing:.09em; text-transform:uppercase;
+  font-size:var(--sv-step--1); font-weight:700;
+  box-shadow:var(--sv-shadow);
+}
+.btn--hero:hover{ background:var(--sv-cta-deep); transform:translateY(-1px); box-shadow:var(--sv-shadow-lg); }
+@media (prefers-reduced-motion: reduce){ .btn--hero:hover{ transform:none; } }
+
+.rating{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:var(--space-sm); }
+.rating--top{ margin-top:0; margin-bottom:var(--space-sm); }
+/* Unter der Angebots-Ueberschrift: mittig und dichter dran. */
+.rating--offer{ justify-content:center; margin-top:10px; }
+.stars{ display:inline-flex; gap:2px; color:var(--sv-gold); }
+.rating__txt{ font-size:var(--sv-step--1); color:var(--sv-muted); }
+
+/* Bildblock im Hero */
+.heroshot{
+  margin:0; border-radius:var(--sv-radius-lg); overflow:hidden;
+  background:var(--sv-shell); border:1px solid var(--sv-border-soft);
+  box-shadow:var(--sv-shadow-lg);
+}
+.sectionshot{
+  margin:0 auto var(--space-lg); max-width:720px;
+  border-radius:var(--sv-radius-lg); overflow:hidden;
+  border:1px solid var(--sv-border-soft); box-shadow:var(--sv-shadow);
+}
+.sectionshot img{
+  display:block; width:100%; height:auto;
+  aspect-ratio:3/2; object-fit:cover; object-position:50% 78%;
+}
+.heroshot img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 36%; }
+
+
+/* ===========================================================================
+   9. TESTERINNEN
+   =========================================================================== */
+.tester{ background:var(--sv-shell); border:1px solid var(--sv-border-soft); border-radius:var(--sv-radius-lg); padding:clamp(20px,3vw,28px); }
+.tester blockquote{
+  margin:0 0 var(--space-xs);
+  font-family:var(--sv-font-head); font-size:var(--sv-step-2); line-height:1.3;
+  color:var(--sv-ink);
+}
+.tester__who{ font-size:var(--sv-step--1); color:var(--sv-muted); font-weight:500; }
+.tester__person{ display:flex; align-items:center; gap:14px; }
+/* Profilfoto als Hintergrundbild: Quelle und Rahmen sind beide quadratisch,
+   deshalb würde object-fit nichts zuschneiden. Über --zoom und --pos lässt
+   sich pro Person auf das Gesicht hineinzoomen. */
+.pphoto{
+  width:72px; height:72px; flex:0 0 auto;
+  border-radius:50%;
+  background-color:var(--sv-sand);
+  background-repeat:no-repeat;
+  background-size:var(--zoom,170%);
+  background-position:var(--pos,50% 35%);
+  box-shadow:0 0 0 1px var(--sv-border-soft);
+}
+@media (min-width:900px){ .pphoto{ width:80px; height:80px; } }
+.pphoto--sm{ width:48px; height:48px; }
+@media (min-width:900px){ .pphoto--sm{ width:48px; height:48px; } }
+
+/* ===========================================================================
+   11. GRÜNDE (3 Gründe)
+   =========================================================================== */
+.reasons{ display:grid; gap:var(--space-md); counter-reset:r; }
+@media (min-width:860px){ .reasons{ grid-template-columns:repeat(2,1fr); gap:var(--space-lg) var(--space-md); } }
+.reason{ border-top:1px solid var(--sv-border); padding-top:var(--space-sm); }
+.reason__num{
+  font-family:var(--sv-font-body); font-size:var(--sv-step--1); font-weight:600;
+  letter-spacing:.12em; color:var(--sv-clay); display:block; margin-bottom:10px;
+}
+.reason h3{ margin-bottom:12px; }
+.reason p:last-child{ margin-bottom:0; }
+
+/* ===========================================================================
+   14. ANGEBOT
+   =========================================================================== */
+/* Maße und Typo 1:1 nach dem Glow25-Vorbild vermessen:
+   Spalte 390px (auch auf Desktop), Karte 354px, Rahmen 2px, Radius 0. */
+.offers{ max-width:390px; margin-inline:auto; padding-inline:18px; }
+
+.offer{
+  position:relative;
+  background:var(--sv-shell);
+  border:1px solid var(--sv-border);
+  border-radius:0;
+  padding:38px 22px 28px;
+  text-align:left;
+}
+.offer--hero{
+  background:var(--sv-paper);
+  border:2px solid var(--sv-ink);
+  padding:42px 22px 28px;
+}
+
+/* Pille oben mittig, überlappt die Kante */
+.offer__flag{
+  position:absolute; top:0; left:50%;
+  transform:translate(-50%,-50%);
+  background:var(--sv-sand-deep); color:var(--sv-ink);
+  font-family:var(--sv-font-body);
+  font-size:11px; font-weight:700; letter-spacing:1.5px; line-height:1.3;
+  text-transform:uppercase; text-align:center;
+  padding:7px 16px; border-radius:3px;
+  max-width:88%; white-space:nowrap;
+}
+/* Aktionsbanner, nur auf der Hauptkarte. Die negativen Raender heben das
+   Polster der Karte genau auf, damit das Banner bis an die Innenkante des
+   Rahmens laeuft. Farben wie in der Leiste ganz oben — dieselbe Aktion. */
+.offer__bf{
+  margin:-42px -22px 18px;
+  padding:13px 16px 14px;
+  background:var(--sv-annbar);
+  text-align:center;
+}
+/* Beide Zeilen sind nur so breit wie ihr Text. Sonst laeuft der
+   Goldverlauf ueber die ganze Kartenbreite und auf den Buchstaben
+   bliebe nur sein blasser Mittelteil sichtbar. */
+.offer__bf b{
+  display:block; width:-moz-max-content; width:max-content;
+  max-width:100%; margin-inline:auto;
+  font-family:var(--sv-font-body);
+  font-size:11px; font-weight:700; letter-spacing:2px; line-height:1.3;
+  text-transform:uppercase; color:var(--sv-annbar-ink);
+}
+.offer__bf span{
+  display:block; width:-moz-max-content; width:max-content;
+  max-width:100%; margin:5px auto 0;
+  font-family:var(--sv-font-head); font-size:17px; font-weight:500;
+  line-height:1.3; color:var(--sv-linen);
+}
+
+/* Unter dem Banner hat die Pille keinen Rand mehr zu ueberlappen —
+   sie laeuft deshalb im Textfluss mit statt absolut zu sitzen. */
+.offer--hero .offer__flag{
+  position:static; transform:none;
+  display:block; width:-moz-max-content; width:max-content;
+  max-width:100%; margin:0 auto 16px;
+  background:var(--sv-ink); color:#FFFEFD;
+}
+
+.offer__name{
+  font-family:var(--sv-font-head); font-size:20px; font-weight:500;
+  color:var(--sv-ink); margin:0 0 6px; line-height:1.25;
+}
+.offer__meta{
+  font-size:12px; font-weight:600; letter-spacing:1.5px; line-height:1.6;
+  text-transform:uppercase; color:var(--sv-muted);
+  margin:0 0 18px; max-width:none;
+}
+
+/* Bildergalerie nur in der Hauptkarte. Gewischt wird mit dem nativen
+   Scrollen der Spur — Einrasten uebernimmt scroll-snap, nicht JS. Ohne
+   Skript bleibt alles bedienbar, nur Punkte und Pfeile fehlen dann. */
+.offer__shot{
+  position:relative;
+  margin:0 0 18px; border:1px solid var(--sv-border-soft); border-radius:6px;
+  background:var(--sv-linen); overflow:hidden;
+}
+.offer__shot .shots__track{
+  display:flex; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  /* Die Leiste waere hier nur Stoerung — gewischt wird mit dem Finger. */
+  scrollbar-width:none; -ms-overflow-style:none;
+}
+.offer__shot .shots__track::-webkit-scrollbar{ display:none; }
+.offer__shot figure{
+  flex:0 0 100%; margin:0; aspect-ratio:1/1; scroll-snap-align:center; scroll-snap-stop:always;
+}
+.offer__shot img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+/* Punkte unten mittig, auf einem weichen Schleier, damit sie auf hellen
+   wie dunklen Bildstellen lesbar bleiben. */
+.shots__dots{
+  position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+  display:flex; gap:7px; padding:6px 9px;
+  background:rgba(43,33,28,.42); border-radius:999px;
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+}
+.shots__dot{
+  width:7px; height:7px; padding:0; border:0; border-radius:50%;
+  background:rgba(255,255,255,.5); cursor:pointer;
+  transition:background .18s ease, transform .18s ease;
+}
+.shots__dot[aria-current="true"]{ background:#fff; transform:scale(1.25); }
+.shots__dot:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+/* Pfeile nur dort, wo mit der Maus gearbeitet wird. */
+.shots__nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  display:none; place-items:center;
+  width:34px; height:34px; padding:0;
+  border:1px solid var(--sv-border); border-radius:50%;
+  background:rgba(253,250,245,.9); color:var(--sv-ink);
+  font-size:15px; line-height:1; cursor:pointer;
+  box-shadow:var(--sv-shadow-sm);
+}
+.shots__nav:hover{ background:#fff; }
+.shots__nav:disabled{ opacity:.35; cursor:default; }
+.shots__nav--prev{ left:10px; }
+.shots__nav--next{ right:10px; }
+@media (hover:hover) and (pointer:fine){
+  .shots__nav{ display:grid; }
+}
+@media (prefers-reduced-motion: reduce){
+  .offer__shot .shots__track{ scroll-behavior:auto; }
+  .shots__dot{ transition:none; }
+}
+
+/* Positionen */
+.offer__lines{ display:block; margin:0 0 18px; border:0; padding:0; }
+.offer__lines li{
+  display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+  padding:8px 0; border-bottom:1px solid var(--sv-border-soft);
+  font-size:14px; color:var(--sv-text);
+}
+.offer__lines .val{ color:var(--sv-muted); flex:0 0 auto; font-variant-numeric:tabular-nums; }
+.offer__lines .val s{ text-decoration:line-through; }
+
+/* Preisbox */
+.offer__price{
+  background:var(--sv-honey); border-radius:6px;
+  padding:22px 18px; text-align:center; margin:0 0 14px;
+  display:block;
+}
+.offer__plabel{
+  display:block; font-size:12px; font-weight:600; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--sv-muted); margin-bottom:6px;
+}
+.offer__big{
+  display:block; font-family:var(--sv-font-head); font-size:44px; font-weight:500;
+  letter-spacing:-.5px; line-height:1.05; color:var(--sv-ink);
+  font-variant-numeric:tabular-nums;
+}
+.offer__was{ display:block; font-size:14px; color:var(--sv-muted); margin-top:4px; }
+.offer__save{
+  display:block; font-size:13px; font-weight:700; letter-spacing:.3px;
+  color:var(--sv-green); margin-top:6px;
+}
+/* Gleiche Zeile wie .offer__save, aber neutral: beim 1er-Pack gibt es
+   keinen Mengenrabatt, dort steht stattdessen der Versandhinweis. */
+.offer__note{
+  display:block; font-size:13px; font-weight:600;
+  color:var(--sv-muted); margin-top:6px;
+}
+/* Tagespreis unter der Ersparnis, nach dem Glow25-Vorbild. */
+.offer__day{
+  display:block; font-size:15px; font-weight:700; color:var(--sv-ink);
+  margin-top:10px; font-variant-numeric:tabular-nums;
+}
+
+
+/* Buttons im Angebot: eckig, Versalien, 2px Radius */
+.offer .btn{
+  width:100%; min-height:56px; padding:17px 12px;
+  border-radius:2px;
+  font-size:14px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase;
+  /* "Zum 2er-Pack · 69,80 €" brach sonst vor dem Euro-Zeichen um. Engere
+     Laufweite und weniger Seitenpolster schaffen die noetigen Pixel. */
+  white-space:nowrap;
+}
+@media (max-width:360px){
+  .offer .btn{ font-size:13px; letter-spacing:1px; padding:17px 8px; }
+}
+.offer .btn--ghost{ border:1px solid var(--sv-ink); color:var(--sv-ink); }
+
+.offer__secure{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-size:11px; color:var(--sv-muted); margin:10px 0 0;
+}
+
+/* Garantie-Kasten unter den Paketen, Aufbau nach dem Glow25-Vorbild:
+   Icon-Kreis links, Text rechts, gleiche Breite wie die Karten. */
+.offer-garantie{
+  display:grid; grid-template-columns:56px minmax(0,1fr); gap:16px; align-items:center;
+  background:var(--sv-shell); border:1px solid var(--sv-border);
+  border-radius:var(--sv-radius-lg);
+  padding:18px; margin-top:var(--space-sm);
+}
+.offer-garantie__ico{
+  width:56px; height:56px; border-radius:50%;
+  background:var(--sv-linen); color:var(--sv-ink);
+  display:grid; place-items:center;
+}
+.offer-garantie__ico svg{ width:26px; height:26px; }
+.offer-garantie h3{
+  font-family:var(--sv-font-head); font-size:var(--sv-step-1); font-weight:500;
+  color:var(--sv-ink); margin:0 0 5px; line-height:1.25;
+}
+.offer-garantie p{ margin:0; font-size:var(--sv-step--1); line-height:1.5; color:var(--sv-text); max-width:none; }
+
+.offer-or{
+  text-align:center; color:var(--sv-muted);
+  font-size:12px; font-weight:600; letter-spacing:2px;
+  margin:18px 0; text-transform:none;
+}
+
+/* ===========================================================================
+   15. BEWERTUNGEN
+   =========================================================================== */
+.reviews{ display:grid; gap:var(--space-sm); }
+@media (min-width:760px){ .reviews{ grid-template-columns:repeat(2,1fr); } }
+.review{ background:var(--sv-shell); border:1px solid var(--sv-border-soft); border-radius:var(--sv-radius-lg); padding:clamp(20px,3vw,28px); display:flex; flex-direction:column; gap:var(--space-xs); }
+/* Kopfzeile: links Name und Badge, rechts die Sterne. Profilbilder
+   wurden entfernt — ohne echte Portraets der Verfasserinnen waeren sie
+   ohnehin nur Dekoration. */
+.review__top{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.review__top > div{ min-width:0; }
+.review__top .stars{ flex:0 0 auto; margin-top:3px; }
+.review .post__name{ margin-bottom:7px; }
+.review__verified{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.75rem; font-weight:600; color:var(--sv-green);
+  background:#E8F1EA; border-radius:var(--sv-radius-pill); padding:3px 10px;
+}
+.review h3{ font-size:var(--sv-step-1); margin:0; }
+.review p{ margin:0; font-size:var(--sv-step--1); line-height:1.65; }
+
+/* ===========================================================================
+   16. WISSENSCHAFT / TIMELINE
+   =========================================================================== */
+/* ===========================================================================
+   17. VERGLEICHSTABELLE
+   =========================================================================== */
+.cmp-scroll{ margin-top:var(--space-md); }
+table.cmp{
+  width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0;
+  background:var(--sv-shell); border:1px solid var(--sv-border);
+  border-radius:var(--sv-radius); overflow:hidden;
+  font-size:var(--sv-step--1);
+}
+table.cmp th,table.cmp td{
+  padding:15px 10px; text-align:center; vertical-align:middle;
+  border-bottom:1px solid var(--sv-border-soft);
+}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{ border-bottom:0; }
+
+/* Spaltenbreiten liegen in der Kopfzeile, weil table-layout:fixed gilt.
+   40/30/30 laesst die Kriterien atmen und haelt die Tabelle bei 375px
+   innerhalb der Seitenbreite — kein Querscrollen noetig. */
+table.cmp thead th:nth-child(1){ width:36%; background:var(--sv-shell); }
+table.cmp thead th:nth-child(2){ width:32%; }
+table.cmp thead th:nth-child(3){ width:32%; }
+
+/* Kriterium links, fett */
+table.cmp tbody th{
+  text-align:left; padding-left:14px;
+  font-weight:700; color:var(--sv-ink); line-height:1.35;
+}
+/* Mittlere Spalte: das eigene Produkt, durchgehend getoent */
+table.cmp thead th:nth-child(2){
+  background:var(--sv-sand-deep); color:var(--sv-ink);
+  font-family:var(--sv-font-head); font-weight:500;
+  font-size:var(--sv-step-0); line-height:1.2;
+  /* "Alltagsenergie" ist breiter als die Spalte — lieber trennen als
+     mitten im Wort umbrechen. */
+  hyphens:auto; overflow-wrap:break-word;
+}
+table.cmp tbody td:first-of-type{
+  background:#FAF6EF; color:var(--sv-ink); font-weight:700;
+}
+/* Rechte Spalte: der uebliche Weg, bewusst zurueckgenommen */
+table.cmp thead th:nth-child(3){
+  background:var(--sv-shell); color:var(--sv-muted);
+  font-family:var(--sv-font-body); font-size:.7rem; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; line-height:1.4;
+}
+.cmp__weak{ color:var(--sv-muted); font-weight:400; }
+@media (max-width:420px){
+  table.cmp{ font-size:12.5px; }
+  table.cmp th,table.cmp td{ padding:12px 7px; }
+  table.cmp tbody th{ padding-left:11px; }
+  table.cmp thead th:nth-child(2){ font-size:14px; }
+}
+
+/* Name ueber einer Bewertung. Rest der frueheren Community-Wand entfernt. */
+.post__name{ font-weight:600; font-size:var(--sv-step--1); color:var(--sv-ink); line-height:1.3; }
+
+/* ===========================================================================
+   19. GARANTIE
+   =========================================================================== */
+/* Garantie: zentriert mit Icon-Kreis, Aufbau nach dem Glow25-Vorbild,
+   aber weiterhin in der abgerundeten Karte und mit Button darin. */
+.guarantee{
+  text-align:center;
+  max-width:700px; margin-inline:auto;
+  padding-block:clamp(26px,4vw,40px);
+}
+.guarantee .eyebrow::before{ display:none; }
+.guarantee__ico{
+  width:84px; height:84px; border-radius:50%;
+  background:var(--sv-linen); color:var(--sv-ink);
+  display:grid; place-items:center;
+  margin:0 auto var(--space-sm);
+}
+.guarantee__ico svg{ width:36px; height:36px; }
+.guarantee h2{ margin-inline:auto; max-width:18ch; }
+.guarantee p{ margin-inline:auto; max-width:54ch; }
+.guarantee .btn{ margin-top:var(--space-xs); }
+
+/* ===========================================================================
+   20. FAQ
+   =========================================================================== */
+.faq{ max-width:var(--sv-maxw-narrow); margin-inline:auto; }
+.faq details{
+  background:var(--sv-shell); border:1px solid var(--sv-border-soft);
+  border-radius:var(--sv-radius); margin-bottom:12px;
+}
+.faq summary{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-xs);
+  padding:18px 22px; min-height:60px; cursor:pointer;
+  font-family:var(--sv-font-head); font-size:var(--sv-step-1); color:var(--sv-ink);
+  list-style:none;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{
+  content:""; flex:0 0 auto; width:14px; height:14px;
+  border-right:2px solid var(--sv-clay); border-bottom:2px solid var(--sv-clay);
+  transform:rotate(45deg); margin-top:-6px;
+  transition:transform var(--sv-dur) var(--sv-ease);
+}
+.faq details[open] summary::after{ transform:rotate(225deg); margin-top:4px; }
+@media (prefers-reduced-motion: reduce){ .faq summary::after{ transition:none; } }
+.faq__body{ padding:0 22px 22px; }
+.faq__body p{ margin:0 0 12px; font-size:var(--sv-step--1); }
+.faq__body p:last-child{ margin:0; }
+
+/* ===========================================================================
+   21. MITLAUFENDER CTA
+   Erscheint erst, wenn das Angebot nach oben aus dem Bild gescrollt ist.
+   =========================================================================== */
+.stickycta{
+  position:fixed; left:0; right:0; bottom:0; z-index:var(--z-sticky);
+  background:transparent;          /* nur der Knopf schwebt, keine Leiste */
+  pointer-events:none;             /* Inhalt dahinter bleibt anklickbar */
+  padding:0 clamp(16px,4vw,32px) 10px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  display:flex; justify-content:center;
+  transform:translateY(110%);
+  transition:transform 260ms var(--sv-ease);
+}
+.stickycta.is-on{ transform:translateY(0); }
+@media (prefers-reduced-motion: reduce){ .stickycta{ transition:none; } }
+.stickycta .btn{
+  width:100%; max-width:420px; min-height:52px;
+  pointer-events:auto;
+  box-shadow:0 6px 24px rgba(42,36,32,.28);   /* hebt ihn vom Inhalt ab */
+}
+/* Kein Polster: die Leiste liegt bewusst ueber dem Seitenende und
+   verdeckt dort den unteren Rand des Footers. */
+
+/* ===========================================================================
+   22. FUSSNOTEN + FOOTER
+   =========================================================================== */
+.footnotes{ font-size:.8125rem; color:var(--sv-muted); line-height:1.6; }
+.footnotes li{ margin-bottom:8px; }
+.footnotes li p{ margin:0; max-width:none; }
+.legal{ margin-top:var(--space-sm); padding-top:var(--space-sm); border-top:1px solid var(--sv-border); font-size:.8125rem; color:var(--sv-muted); }
+.sitefoot__logo{
+  display:block; width:clamp(150px,32vw,196px); height:auto;
+  margin:0 auto var(--space-md);
+}
+.sitefoot{ background:var(--sv-ink-deep); color:var(--sv-on-ink-mut); padding-block:var(--space-md); font-size:var(--sv-step--1); }
+.sitefoot a{ color:var(--sv-on-ink); }
+/* Fußnoten und Pflichtangaben stehen jetzt im dunklen Footer. */
+.sitefoot .footnotes{ color:var(--sv-on-ink-mut); margin:0 0 var(--space-sm); }
+.sitefoot .footnotes li p{ color:var(--sv-on-ink-mut); }
+.sitefoot .legal{ color:var(--sv-on-ink-mut); border-top-color:rgba(255,255,255,.16); }
+.sitefoot .legal p{ color:var(--sv-on-ink-mut); }
+
+.sitefoot__inner{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-xs); align-items:center; }
+.sitefoot nav{ display:flex; flex-wrap:wrap; gap:var(--space-xs) var(--space-sm); }
+
+/* ===========================================================================
+   23. SCROLL-REVEAL (Motion 4/10 — zurückhaltend)
+   =========================================================================== */
+.reveal{ opacity:0; transform:translateY(14px); transition:opacity 420ms var(--sv-ease), transform 420ms var(--sv-ease); }
+.reveal.is-in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+}
+
+/* ===========================================================================
+   24. COOKIE-BANNER
+   Opt-in nach DSGVO/TTDSG: nichts ausser den notwendigen Cookies laeuft,
+   bevor die Nutzerin zugestimmt hat. Ablehnen ist genauso leicht wie
+   Zustimmen – beide Knoepfe stehen gleichwertig nebeneinander, es gibt
+   kein Schliesskreuz, das eine Entscheidung umgeht.
+   =========================================================================== */
+.cbanner{
+  position:fixed; left:0; right:0; bottom:0; z-index:var(--z-cookie);
+  padding:0 clamp(12px,3vw,24px) clamp(12px,3vw,24px);
+  padding-bottom:calc(clamp(12px,3vw,24px) + env(safe-area-inset-bottom));
+  display:flex; justify-content:center;
+  pointer-events:none;
+}
+.cbanner[hidden]{ display:none; }
+.cbanner__card{
+  pointer-events:auto;
+  width:100%; max-width:560px;
+  background:var(--sv-shell);
+  border:1px solid var(--sv-border);
+  border-radius:var(--sv-radius);
+  box-shadow:0 10px 40px rgba(42,36,32,.22);
+  padding:clamp(18px,4vw,24px);
+  max-height:calc(100dvh - 48px); overflow-y:auto;   /* kleine Displays: Karte scrollt */
+  transform:translateY(16px); opacity:0;
+  transition:transform 300ms var(--sv-ease), opacity 300ms var(--sv-ease);
+}
+.cbanner.is-in .cbanner__card{ transform:none; opacity:1; }
+@media (prefers-reduced-motion: reduce){
+  .cbanner__card{ transition:none; transform:none; opacity:1; }
+}
+.cbanner__title{
+  font-family:var(--sv-font-head); font-size:var(--sv-step-1);
+  color:var(--sv-ink); margin:0 0 8px; line-height:1.3;
+}
+.cbanner__text{
+  font-size:var(--sv-step--1); color:var(--sv-text);
+  line-height:1.6; margin:0 0 var(--space-sm);
+}
+.cbanner__text a{ color:var(--sv-clay); text-underline-offset:2px; }
+/* Nur noch eine Schaltflaeche — sie nimmt die volle Breite. */
+.cbanner__actions{ display:grid; grid-template-columns:1fr; gap:10px; }
+.cbanner__actions .btn{ min-height:48px; font-size:var(--sv-step--1); padding:12px 16px; }
+.cbanner__more{
+  margin-top:12px; display:flex; flex-wrap:wrap;
+  gap:var(--space-2xs) var(--space-sm); align-items:center;
+}
+.cbanner__link{
+  background:none; border:0; padding:4px 0; cursor:pointer;
+  font-family:var(--sv-font-body); font-size:.8125rem; font-weight:600;
+  color:var(--sv-muted); text-decoration:underline; text-underline-offset:3px;
+}
+.cbanner__link:hover{ color:var(--sv-ink); }
+.cbanner__prefs{ margin:var(--space-sm) 0 0; border-top:1px solid var(--sv-border-soft); padding-top:var(--space-sm); }
+.cbanner__prefs[hidden]{ display:none; }
+.cgroup{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; }
+.cgroup + .cgroup{ border-top:1px solid var(--sv-border-soft); }
+.cgroup input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--sv-cta); flex:0 0 auto; }
+.cgroup__txt{ min-width:0; }
+.cgroup__txt b{ display:block; font-size:.9375rem; color:var(--sv-ink); font-weight:600; }
+.cgroup__txt span{ display:block; font-size:.8125rem; color:var(--sv-muted); line-height:1.5; margin-top:2px; }
+.cgroup__fix{ font-size:.75rem; color:var(--sv-muted); white-space:nowrap; margin-top:3px; }
+/* Mitlaufender CTA weicht dem Banner aus, solange es offen ist. */
+body.has-cbanner .stickycta{ transform:translateY(110%); }
+
+/* ===========================================================================
+   25. PLATZHALTER-MARKIERUNG  (nur aktiv mit ?ph=1)
+   =========================================================================== */
+.show-ph [data-ph]{
+  background:#FFF3C4;
+  box-shadow:0 0 0 1px #E0A800;
+  border-radius:3px;
+}
+.ph-flag{
+  position:fixed; bottom:12px; left:12px; z-index:var(--z-overlay);
+  background:#1C1714; color:#FFF3C4; border:1px solid #E0A800;
+  border-radius:var(--sv-radius-pill); padding:8px 16px;
+  font-family:var(--sv-font-body); font-size:.8125rem; font-weight:600;
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+<!-- ============================ 01 · ANNOUNCEMENT ======================== -->
+<div class="brandbar">
+  <img class="brandbar__logo" src="assets/souvea-logo-dunkel.png"
+       width="908" height="134" alt="Souvea" fetchpriority="high" decoding="async">
+</div>
+
+<div class="annbar">
+  <div class="wrap annbar__inner">
+    <span class="annbar__copy">
+      <span class="annbar__label">Cyber&nbsp;Week</span>
+      <span class="annbar__sub">BIS ZU 25% RABATT</span>
+    </span>
+  </div>
+</div>
+
+<!-- Kopfleiste mit Logo auf Wunsch entfernt – die Seite startet direkt mit dem Hero.
+     Falls sie zurück soll: <header class="masthead"> mit Logo-SVG und Wortmarke,
+     die zugehörigen Styles stehen unter „6. KOPF / LOGO". -->
+
+<main id="main">
+
+
+<!-- ============================ 02 · HERO ================================ -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__a">
+      <!-- Apricot-Pille auf Wunsch entfernt. Der Satz „Das ist eben das Alter."
+           trägt weiterhin die dunkle Sektion „Wogegen Souvea steht". -->
+      <h1>
+        Ein Löffel am Morgen.<br>
+        <em>Für die Kraft</em>,<br>
+        die du jeden Tag brauchst.<sup>***</sup>
+      </h1>
+
+      <p class="hero__rule">
+        Kreatin, B-Vitamine und Vitamin&nbsp;D in einer Formel –
+        <strong>entwickelt von Frauen, für den weiblichen Körper.</strong>
+      </p>
+
+      <p class="hero__box">
+        <strong>Souvea</strong> Alltagsenergie zur Cyber&nbsp;Week –
+        bis zu 25 % günstiger im 3er-Pack.
+      </p>
+    </div>
+
+    <figure class="heroshot">
+      <img src="assets/souvea-hero-2.jpg?v=1" width="939" height="1400"
+           alt="Frau Mitte 40 im hellen Leinenblazer nimmt einen Messlöffel Souvea Alltagsenergie aus der Packung."
+           loading="eager" fetchpriority="high" decoding="async">
+    </figure>
+
+    <div class="hero__b">
+      <ul class="benefits">
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-7 4 14 3-9 2 2h4"/></svg>
+          <span><b>Kraft für deinen Alltag</b> – Treppen, Einkäufe, lange Tage<sup>***</sup></span>
+        </li>
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <span><b>Weniger Müdigkeit &amp; Erschöpfung</b><sup>*</sup></span>
+        </li>
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v2a4 4 0 0 0 8 0v-2a3 3 0 0 0 0-6V7a4 4 0 0 0-4-4Z"/><path d="M12 3v18"/></svg>
+          <span><b>Klarer Kopf</b>, auch wenn der Tag lang wird<sup>**</sup></span>
+        </li>
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10Z"/></svg>
+          <span><b>Keine Ladephase, kein aufgedunsenes Gesicht</b> – speichert Wasser im Muskel, nicht unter der Haut</span>
+        </li>
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M6 5c0-1 .5-2 1.5-2M10 5c0-1 .5-2 1.5-2M14 5c0-1 .5-2 1.5-2"/></svg>
+          <span><b>Ein Löffel statt 5 Dosen</b> – Kreatin, B6, B12, B5 und D, in 10 Sekunden am Morgen erledigt</span>
+        </li>
+        <li>
+          <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+          <span><b>Kein Hormon, kein Koffein, keine Stimulanzien</b> – ein körpereigener Stoff und einer der am besten untersuchten überhaupt</span>
+        </li>
+      </ul>
+
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PLATZHALTER: Das offizielle Widget deines Bewertungsanbieters
+     (Trusted Shops) gehört hier darunter. Keine nachgebauten Fremdmarken-Logos. -->
+
+<!-- ============================ 03 · ANGEBOT ============================= -->
+<section class="section section--linen" id="offer" aria-labelledby="h-offer">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--space-lg)">
+      <h2 id="h-offer" class="h-script"><span class="h-script__fit">Das Angebot</span></h2>
+      <div class="rating rating--offer">
+        <span class="stars" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          </span>
+        <span class="rating__txt"><strong class="tnum" data-ph>4,68</strong> · Trusted Shops</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SHOPIFY-CHECKOUT · CART-PERMALINKS
+         Die drei Kaufen-Buttons zeigen auf
+             https://souvea.de/cart/<VARIANTEN-ID>:<MENGE>?skip_shop_pay=true
+         Varianten-ID aktuell: 54980768072022 (Souvea Alltagsenergie).
+         Neue ID findest du unter https://souvea.de/products.json oder im
+         Shopify-Admin in der URL der Variante.
+         Jeder Aufruf legt einen frischen Warenkorb an und ersetzt den alten —
+         darum stimmt die Menge auch, wenn jemand vom Checkout zurueckkommt
+         und ein anderes Paket waehlt. Feste /checkouts/cn/... -Links duerfen
+         hier NICHT stehen: die haengen an einem einzelnen Warenkorb.
+         skip_shop_pay=true verhindert die Weiterleitung zu shop.app.
+         Die Mengenrabatte kommen aus den automatischen Rabatten im Shopify-
+         Admin ("Herbst-Reset-2er" / "Herbst-Reset-3er"), nicht aus dem Link.
+         ===================================================================== -->
+
+         <!-- =====================================================================
+         PLATZHALTER-BLOCK · ALLE PREISE UND ZAHLEN
+         Ersetze: Grundpreise, Aktionspreise, Preis pro Beutel, Ersparnis,
+         Prozentwerte, Garantiezeiträume, „X Kundinnen", „X aktive Warenkörbe"
+         sowie href="#offer" durch die echten Checkout-URLs.
+         Hinweis: Streichpreise müssen sich auf einen tatsächlich zuvor
+         geforderten Preis beziehen (PAngV / Omnibus).
+         ===================================================================== -->
+    <div class="offers">
+      <article class="offer offer--hero">
+        <p class="offer__bf" data-ph>
+          <b>Cyber&nbsp;Week</b>
+          <span>BIS ZU 25% RABATT</span>
+        </p>
+        <span class="offer__flag">Bester Preis · Beliebteste Wahl</span>
+        <h3 class="offer__name">Souvea Alltagsenergie · 3er-Pack</h3>
+        <p class="offer__meta" data-ph>3 × 150 g · 90 Portionen</p>
+        <div class="offer__shot" data-shots>
+          <div class="shots__track" tabindex="0" role="group"
+               aria-roledescription="Bildergalerie" aria-label="Produktbilder Souvea Alltagsenergie">
+            <figure>
+              <img src="assets/souvea-produkt-flatlay.jpg?v=2" width="1024" height="1024"
+                 alt="Drei Beutel Souvea Alltagsenergie, 150 g, Kreatin mit Vitamin D3 und B-Vitaminen, daneben ein Holzlöffel mit Pulver und ein Glas Wasser."
+                 loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="assets/souvea-produkt-loeffel.jpg?v=1" width="1024" height="1024"
+                 alt="Hand hält einen goldenen Dosierlöffel mit weißem Souvea-Pulver, eine Portion von 5 g."
+                 loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="assets/souvea-produkt-qualitaet.jpg?v=2" width="1024" height="1024"
+                 alt="Übersicht der Qualitätsmerkmale: Kreatin-Monohydrat, Vitamin-B-Komplex und Vitamin D3, geschmacksneutral, unabhängig laborgeprüft."
+                 loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="assets/souvea-produkt-anwendung.jpg?v=1" width="1024" height="1024"
+                 alt="Anwendung in drei Schritten: schütteln, öffnen, trinken – eine Frau trinkt ein Glas Souvea Alltagsenergie."
+                 loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="assets/souvea-produkt-tisch.jpg?v=1" width="1024" height="1024"
+                 alt="Lächelnde Frau sitzt an einem hellen Esstisch, daneben ein Beutel Souvea Alltagsenergie und eine Tasse Kaffee."
+                 loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="assets/souvea-produkt-kueche.jpg?v=1" width="1024" height="1024"
+                 alt="Mehrere Frauen stehen lachend um eine Küchentheke, darauf Beutel Souvea Alltagsenergie und Gläser Wasser."
+                 loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+
+        <ul class="offer__lines">
+          <li><span data-ph>3 × Souvea Alltagsenergie</span> <span class="val" data-ph><s>119,70 €</s></span></li>
+          <li><span>+ Premium-Versand</span> <span class="val">inklusive</span></li>
+          <li><span>+ <span data-ph>60 Tage</span> Garantie</span> <span class="val">inklusive</span></li>
+        </ul>
+
+        <div class="offer__price">
+          <span class="offer__plabel">Einmalkauf-Preis</span>
+          <span class="offer__big" data-ph>89,70 €</span>
+          <span class="offer__was" data-ph>Statt <s>119,70 €</s></span>
+          <span class="offer__save" data-ph>Du sparst 30,00 € (−25 %)</span>
+          <span class="offer__day" data-ph>nur 0,99 € pro Tag</span>
+        </div>
+
+        <a class="btn btn--primary" id="buy3" href="https://souvea.de/cart/54980768072022:3?skip_shop_pay=true" data-ph>Zum 3er-Pack · 89,70 € <span class="arr" aria-hidden="true">→</span></a>
+        <p class="offer__secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Du wirst sicher zur Kasse weitergeleitet.</p>
+      </article>
+      <p class="offer-or">— oder —</p>
+      <article class="offer">
+        <span class="offer__flag">2er-Pack</span>
+        <h3 class="offer__name">Souvea Alltagsenergie · 2er-Pack</h3>
+        <p class="offer__meta" data-ph>2 × 150 g · 60 Portionen</p>
+
+        <ul class="offer__lines">
+          <li><span data-ph>2 × Souvea Alltagsenergie</span> <span class="val" data-ph><s>79,80 €</s></span></li>
+          <li><span>+ Premium-Versand</span> <span class="val">inklusive</span></li>
+          <li><span>+ <span data-ph>60 Tage</span> Garantie</span> <span class="val">inklusive</span></li>
+        </ul>
+
+        <div class="offer__price">
+          <span class="offer__plabel">Einmalkauf-Preis</span>
+          <span class="offer__big" data-ph>69,80 €</span>
+          <span class="offer__was" data-ph>Statt <s>79,80 €</s></span>
+          <span class="offer__save" data-ph>Du sparst 10,00 € (−13 %)</span>
+          <span class="offer__day" data-ph>nur 1,16 € pro Tag</span>
+        </div>
+
+        <a class="btn btn--ghost" href="https://souvea.de/cart/54980768072022:2?skip_shop_pay=true" data-ph>Zum 2er-Pack · 69,80 € <span class="arr" aria-hidden="true">→</span></a>
+        <p class="offer__secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Du wirst sicher zur Kasse weitergeleitet.</p>
+      </article>
+      <p class="offer-or">— oder —</p>
+      <article class="offer">
+        <span class="offer__flag">1er-Pack</span>
+        <h3 class="offer__name">Souvea Alltagsenergie · 1er-Pack</h3>
+        <p class="offer__meta" data-ph>150 g · 30 Portionen</p>
+
+        <ul class="offer__lines">
+          <li><span data-ph>1 × Souvea Alltagsenergie</span> <span class="val" data-ph>39,90 €</span></li>
+          <li><span>+ Versand</span> <span class="val" data-ph>4,99 €</span></li>
+          <li><span>+ <span data-ph>30 Tage</span> Garantie</span> <span class="val">inklusive</span></li>
+        </ul>
+
+        <div class="offer__price">
+          <span class="offer__plabel">Einmalkauf-Preis</span>
+          <span class="offer__big" data-ph>39,90 €</span>
+          <span class="offer__note" data-ph>zzgl. 4,99 € Versand</span>
+          <span class="offer__day" data-ph>nur 1,33 € pro Tag</span>
+        </div>
+
+        <a class="btn btn--ghost" href="https://souvea.de/cart/54980768072022:1?skip_shop_pay=true" data-ph>Zum 1er-Pack · 39,90 € <span class="arr" aria-hidden="true">→</span></a>
+        <p class="offer__secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Du wirst sicher zur Kasse weitergeleitet.</p>
+      </article>
+      <div class="offer-garantie">
+        <span class="offer-garantie__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <h3>Bis zu <span data-ph>60 Tage</span> Geld-zurück-Garantie</h3>
+          <p>
+            Beim 2er- und 3er-Pack hast du <span data-ph>60 Tage</span> Zeit,
+            beim 1er-Pack <span data-ph>30</span> – auch bei geöffneter Packung.
+            Eine kurze
+            E-Mail an <a href="mailto:hallo@souvea.de" data-ph>hallo@souvea.de</a> genügt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 · ERFAHRUNGEN NACH 8 WOCHEN =========== -->
+<section class="section" aria-labelledby="h-test">
+  <div class="wrap">
+    <div class="align-left" style="margin-bottom:var(--space-md)">
+      <p class="eyebrow">Nach der Anwendung</p>
+      <h2 id="h-test" class="marked">Das berichten<br class="br-wide"><span class="hl">unsere Kundinnen</span></h2>
+    </div>
+
+    <!-- PLATZHALTER: alle vier Zitate, Namen und Altersangaben ersetzen. -->
+    <div class="grid grid--2 grid--2-lg reveal">
+      <article class="tester">
+        <blockquote data-ph>„Zehn Dosen im Schrank, und keine hat geholfen. Jetzt ist es ein Löffel.“</blockquote>
+        <div class="tester__person">
+          <span class="pphoto" data-ph
+               style="background-image:url(assets/kundin-1.jpg?v=1); --zoom:165%; --pos:50% 18%"></span>
+          <span class="tester__who" data-ph>Ingrid, 61 – seit 4 Monaten dabei</span>
+        </div>
+      </article>
+      <article class="tester">
+        <blockquote data-ph>„Die Treppe in den zweiten Stock ist wieder eine Treppe. Kein Projekt.“</blockquote>
+        <div class="tester__person">
+          <span class="pphoto" data-ph
+               style="background-image:url(assets/kundin-2.jpg?v=1); --zoom:200%; --pos:66% 32%"></span>
+          <span class="tester__who" data-ph>Renate, 54 – seit 8 Wochen dabei</span>
+        </div>
+      </article>
+      <article class="tester">
+        <blockquote data-ph>„Ich fühle mich wieder wie ich selbst. Nicht jünger. Wie ich.“</blockquote>
+        <div class="tester__person">
+          <span class="pphoto" data-ph
+               style="background-image:url(assets/kundin-3.jpg?v=1); --zoom:195%; --pos:76% 20%"></span>
+          <span class="tester__who" data-ph>Andrea, 49 – seit 7 Monaten dabei</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="note" style="margin-top:var(--space-sm);max-width:80ch">
+      Individuelle Erfahrungen von Kundinnen; Ergebnisse können variieren.
+      Ergänzend zu einer abwechslungsreichen Ernährung und einer gesunden Lebensweise.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ 08b · 5 GRÜNDE =========================== -->
+<section class="section section--linen" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--space-lg)">
+      <p class="eyebrow">Warum es anders ist</p>
+      <h2 id="h-why" class="marked">3 Gründe, warum Souvea <span class="hl">kein weiteres Präparat ist</span></h2>
+    </div>
+
+    <figure class="sectionshot reveal">
+      <img src="assets/souvea-ritual.jpg?v=1" width="939" height="1400"
+           alt="Ein Messlöffel Souvea Alltagsenergie wird in ein Glas Wasser eingerührt, daneben steht die Packung."
+           loading="lazy" decoding="async">
+    </figure>
+
+    <div class="reasons reveal">
+      <article class="reason">
+        <span class="reason__num">— 01</span>
+        <h3>Warum deine Energie mit den Jahren nachlässt</h3>
+        <p>
+          Deine Energie entsteht in deinen Zellen – als ATP. Mit den Jahren bildet dein
+          Körper weniger Kreatin, oft lange vor den Wechseljahren. Job, Familie, Mental
+          Load: Viele Frauen spüren das als Müdigkeit, die trotz Schlaf bleibt, oder als
+          Nachmittagstief, das pünktlich kommt. Hier setzt Alltagsenergie an.
+        </p>
+      </article>
+      <article class="reason">
+        <span class="reason__num">— 02</span>
+        <h3>Kreatin – endlich für Frauen</h3>
+        <p>
+          Kreatin galt jahrelang als Stoff für junge Männer an der Hantelbank. Dabei
+          brauchen es gerade Frauen: Der Körper stellt nur
+          <span data-ph>etwa 50–60&nbsp;%</span> selbst her, den Rest bekommst du fast
+          nur über Fleisch – oder über einen Löffel Souvea mit
+          <span data-ph>5&nbsp;g</span> Kreatin-Monohydrat.<sup>***</sup>
+        </p>
+      </article>
+      <article class="reason">
+        <span class="reason__num">— 03</span>
+        <h3>Ein Löffel statt zehn Präparate</h3>
+        <p>
+          „Ich habe keine Lust mehr, zehn verschiedene Nahrungsergänzungsmittel zu
+          nehmen." Souvea ist die einfache Antwort darauf: Kreatin plus Vitamin&nbsp;B6,
+          B12, Pantothensäure und Vitamin&nbsp;D in einer Portion. Nicht fünf Dosen.
+          Eine.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="cta-block">
+      <a class="btn btn--primary" href="#offer">Zum Angebot <span class="arr" aria-hidden="true">→</span></a>
+      <p class="note">Lieferung in <span data-ph>2–4 Werktagen</span> · bis zu <span data-ph>60 Tage</span> Geld-zurück-Garantie</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 09 · ERFAHRUNGEN ========================= -->
+<section class="section" aria-labelledby="h-rev">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--space-md)">
+      <p class="eyebrow">Bewertungen zur Marke Souvea</p>
+      <h2 id="h-rev" class="marked">Was Kundinnen <span class="hl">über Souvea</span> sagen</h2>
+    </div>
+
+    <!-- PLATZHALTER: alle Bewertungen durch echte, verifizierte ersetzen. -->
+    <div class="reviews reveal">
+      <article class="review">
+        <div class="review__top">
+          <div>
+            <div class="post__name" data-ph>Andrea, 58</div>
+            <span class="review__verified">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verifizierter Kauf
+            </span>
+          </div>
+        <span class="stars" aria-label="5 von 5 Sternen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+        </span>
+        </div>
+        <h3 data-ph>„Mein Nachmittag gehört wieder mir.“</h3>
+        <p data-ph>„Früher bin ich um drei Uhr regelrecht eingebrochen. Seit der Löffel morgens in meinem Kaffee landet, trägt mich der Tag gleichmäßiger durch – ohne dieses Loch am Nachmittag.“</p>
+      </article>
+
+      <article class="review">
+        <div class="review__top">
+          <div>
+            <div class="post__name" data-ph>Doris, 57</div>
+            <span class="review__verified">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verifizierter Kauf
+            </span>
+          </div>
+        <span class="stars" aria-label="4 von 5 Sternen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="opacity:.45" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+        </span>
+        </div>
+        <h3 data-ph>„Endlich nur noch eine Dose.“</h3>
+        <p data-ph>„Ich hatte sechs verschiedene Präparate im Schrank und die Hälfte regelmäßig vergessen. Jetzt ist es ein Löffel, und der gehört einfach zum Kaffee.“</p>
+      </article>
+
+      <article class="review">
+        <div class="review__top">
+          <div>
+            <div class="post__name" data-ph>Liliane, 61</div>
+            <span class="review__verified">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verifizierter Kauf
+            </span>
+          </div>
+        <span class="stars" aria-label="5 von 5 Sternen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+        </span>
+        </div>
+        <h3 data-ph>„Kraft für den ganzen Tag.“</h3>
+        <p data-ph>„Treppe, Einkäufe, der lange Tag – das haut mich nicht mehr so um wie früher. Ich fühle mich stabiler, bis in den Abend hinein.“</p>
+      </article>
+
+      <article class="review">
+        <div class="review__top">
+          <div>
+            <div class="post__name" data-ph>Gabriele, 62</div>
+            <span class="review__verified">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verifizierter Kauf
+            </span>
+          </div>
+        <span class="stars" aria-label="5 von 5 Sternen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1z"/></svg>
+        </span>
+        </div>
+        <h3 data-ph>„Kein Herzrasen, kein Absturz.“</h3>
+        <p data-ph>„Kaffee allein hat mich nur noch nervös gemacht. Das hier ist das Gegenteil: ruhig, gleichmäßig – und abends kann ich trotzdem gut abschalten.“</p>
+      </article>
+    </div>
+
+    <div class="cta-block">
+      <a class="btn btn--primary" href="#offer">Sichere dir deinen Vorrat <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 14 · VERGLEICH =========================== -->
+<section class="section section--linen" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--space-xs)">
+      <p class="eyebrow">Zusammengefasst</p>
+      <h2 id="h-cmp" class="marked">Warum Souvea – <span class="hl">und nicht die nächste Dose</span> für den Schrank</h2>
+    </div>
+
+    <div class="cmp-scroll">
+      <table class="cmp" role="table">
+        <caption class="sr-only">Souvea Alltagsenergie im Vergleich mit Kreatinpulver</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader"><span class="sr-only">Kriterium</span></th>
+            <th scope="col" role="columnheader">Souvea<br>Alltagsenergie</th>
+            <th scope="col" role="columnheader">Kreatin-Pulver</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">Kreatin pro Portion</th>
+            <td role="cell"><span data-ph>4.950&nbsp;mg</span></td>
+            <td role="cell"><span class="cmp__weak">meist 3–5&nbsp;g</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">B-Komplex (B5, B6, B12)</th>
+            <td role="cell"><span aria-hidden="true">✓</span><span class="sr-only">ja</span></td>
+            <td role="cell"><span class="cmp__weak"><span aria-hidden="true">–</span><span class="sr-only">nein</span></span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Vitamin&nbsp;D3</th>
+            <td role="cell"><span aria-hidden="true">✓</span><span class="sr-only">ja</span></td>
+            <td role="cell"><span class="cmp__weak"><span aria-hidden="true">–</span><span class="sr-only">nein</span></span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Koffein</th>
+            <td role="cell">0&nbsp;mg</td>
+            <td role="cell"><span class="cmp__weak">0&nbsp;mg</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Für Frauen entwickelt</th>
+            <td role="cell"><span aria-hidden="true">✓</span><span class="sr-only">ja</span></td>
+            <td role="cell"><span class="cmp__weak">selten</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-block">
+      <a class="btn btn--primary" href="#offer">Sichere dir deinen Vorrat <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 17 · GARANTIE ============================ -->
+<section class="section" aria-labelledby="h-guar">
+  <div class="wrap">
+    <div class="card guarantee">
+      <span class="guarantee__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <p class="eyebrow">Das Risiko liegt bei uns</p>
+      <h2 id="h-guar" class="marked" style="font-size:var(--sv-step-3)">Bis zu <span class="hl">60 Tage</span> Geld-zurück-Garantie</h2>
+      <p>
+        Beim <strong>2er- und 3er-Pack</strong> hast du <strong data-ph>60 Tage</strong> Zeit,
+        Souvea Alltagsenergie in Ruhe auszuprobieren – auch bei
+        <strong>geöffneter Packung</strong> (beim 1er-Pack
+        <span data-ph>30 Tage</span>). Wenn dich die Formel nicht überzeugt, schreib uns
+        eine kurze E-Mail. Um den Rest kümmern wir uns.
+      </p>
+      <a class="btn btn--primary" href="#offer">Sichere dir deinen Vorrat <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 18 · FAQ ================================= -->
+<section class="section section--linen" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--space-md)">
+      <p class="eyebrow">Häufige Fragen</p>
+      <h2 id="h-faq" class="marked">Was Frauen uns <span class="hl">am häufigsten</span> fragen</h2>
+      <p class="lede">Ehrlich beantwortet – auch da, wo die Antwort „kommt darauf an“ lautet.</p>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>Ist Kreatin nicht etwas fürs Fitnessstudio?</summary>
+        <div class="faq__body">
+          <p>
+            Nein – das ist nur die Geschichte, die jahrelang erzählt wurde. Dein Körper
+            stellt <span data-ph>etwa 50–60&nbsp;%</span> seines Kreatins selbst her; den
+            Rest nimmst du normalerweise über Fleisch auf. Wer wenig Fleisch isst, liegt
+            dauerhaft darunter.
+          </p>
+          <p>
+            Souvea liefert <span data-ph>5&nbsp;g</span> Kreatin-Monohydrat pro Portion –
+            vegan und koffeinfrei. Kreatin erhöht die körperliche Leistung bei
+            Schnellkrafttraining<sup>***</sup> und kann die Wirkung von Krafttraining auf
+            die Muskelkraft von Erwachsenen über 55&nbsp;Jahre steigern.<sup>****</sup>
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Wann merke ich etwas?</summary>
+        <div class="faq__body">
+          <p>
+            Ehrliche Antwort: Das ist individuell. Die Vitamine unterstützen deinen
+            Energiestoffwechsel von Anfang an.<sup>*</sup> Kreatin baut sich dagegen über
+            mehrere Wochen in deinen Zellen auf – am deutlichsten wirkt es bei
+            regelmäßiger, täglicher Einnahme.
+          </p>
+          <p>
+            Deshalb empfehlen wir die ersten Wochen als Zeitraum, nicht die erste
+            Woche. Und deshalb gibt es beim 2er- und 3er-Pack
+            <span data-ph>60 Tage</span> Geld-zurück-Garantie.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Macht Kreatin nicht schwerer oder „zieht Wasser“?</summary>
+        <div class="faq__body">
+          <p>
+            Kreatin bindet Wasser <em>in</em> der Muskelzelle – nicht unter der Haut. Es
+            ist kein Aufschwemmen, und es ist nicht das, was man von außen sieht. Auf der
+            Waage kann sich in den ersten Wochen etwas bewegen; das ist Wasser im Muskel,
+            kein Fett.
+          </p>
+          <p>
+            Souvea verspricht bewusst nichts zu deinem Gewicht und zeigt keine
+            Vorher-Nachher-Bilder. Das ist nicht unser Thema.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Wie nehme ich Souvea ein?</summary>
+        <div class="faq__body">
+          <p>
+            <span data-ph>Ein gestrichener Messlöffel (5&nbsp;g)</span> täglich in
+            Kaffee, Tee, Wasser oder Joghurt. Das Pulver ist geschmacksneutral, du kannst
+            es also direkt in deinen Morgenkaffee rühren. Am besten jeden Tag zur
+            gleichen Gelegenheit – dann vergisst du es nicht.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Enthält es Koffein? Störe ich damit meinen Schlaf?</summary>
+        <div class="faq__body">
+          <p>
+            Souvea ist zu 100&nbsp;% koffeinfrei. Es gibt keinen Kick und keinen
+            Absturz – und wenn du es morgens nimmst, hat es mit deinem Abend nichts zu
+            tun.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ich habe einen empfindlichen Magen oder Reizdarm. Geht das?</summary>
+        <div class="faq__body">
+          <p>
+            Reines Kreatin-Monohydrat wird meist gut vertragen. Manche Frauen reagieren
+            empfindlich, wenn sie es auf leeren Magen nehmen – zu einer Mahlzeit und mit
+            ausreichend Flüssigkeit ist es in der Regel verträglicher.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Belastet Kreatin die Nieren?</summary>
+        <div class="faq__body">
+          <p>
+            Bei gesunden Nieren gilt das nach heutigem Stand als widerlegt. Bei einer
+            bestehenden Nierenerkrankung sprich bitte vorher mit deiner Ärztin oder deinem
+            Arzt. Achte generell auf ausreichend Flüssigkeit.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ist das ein Abo?</summary>
+        <div class="faq__body">
+          <p>
+            Nein. Jedes Paket ist ein Einmalkauf ohne automatische Nachlieferung. Du
+            bestellst genau die Menge, die du möchtest – und es folgt keine weitere
+            Lieferung, bis du dich selbst dafür entscheidest.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ich nehme schon andere Präparate. Kann ich wechseln?</summary>
+        <div class="faq__body">
+          <p>
+            Genau dafür ist Souvea gemacht: Kreatin plus Vitamin&nbsp;B6, B12,
+            Pantothensäure und Vitamin&nbsp;D in einer Portion statt in vier Dosen.
+            Prüfe bitte, ob sich Mengen mit anderen Präparaten überschneiden – besonders
+            bei Vitamin&nbsp;D. Bei Unsicherheit hilft ein Blick auf die Etiketten oder
+            ein kurzes Gespräch in deiner Apotheke.
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER =================================== -->
+<footer class="sitefoot">
+  <div class="wrap">
+    <img class="sitefoot__logo" src="assets/souvea-logo-sand.png"
+         width="908" height="134" alt="" loading="lazy" decoding="async">
+
+<h2 id="h-fn" class="sr-only">Fußnoten und Pflichtangaben</h2>
+  <ol class="footnotes" style="list-style:none;padding:0">
+    <li><p><sup>*</sup> Vitamin&nbsp;B6, Vitamin&nbsp;B12 und Pantothensäure tragen zu einem normalen Energiestoffwechsel bei. Vitamin&nbsp;B6 und Vitamin&nbsp;B12 tragen zur Verringerung von Müdigkeit und Ermüdung bei.</p></li>
+    <li><p><sup>**</sup> Pantothensäure trägt zu einer normalen geistigen Leistung bei.</p></li>
+    <li><p><sup>***</sup> Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger intensiver körperlicher Betätigung. Die positive Wirkung stellt sich bei einer täglichen Aufnahme von 3&nbsp;g Kreatin ein.</p></li>
+    <li><p><sup>****</sup> Die tägliche Einnahme von Kreatin kann die Wirkung von Krafttraining auf die Muskelkraft von Erwachsenen über 55&nbsp;Jahre steigern.</p></li>
+  </ol>
+
+  <div class="legal">
+    <p style="max-width:none">
+      Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene, abwechslungsreiche
+      Ernährung und eine gesunde Lebensweise. Die angegebene empfohlene tägliche
+      Verzehrmenge darf nicht überschritten werden. Nicht geeignet für Kinder,
+      Jugendliche unter 18&nbsp;Jahren, Schwangere und Stillende. Außerhalb der
+      Reichweite von kleinen Kindern aufbewahren. Bei bestehenden Erkrankungen oder der
+      Einnahme von Medikamenten vor der Verwendung ärztlichen Rat einholen.
+    </p>
+  </div>
+  </div>
+  <div class="wrap sitefoot__inner">
+    <p style="margin:0">© <span id="yr">2026</span> Souvea · Souverän. In jedem Alter.</p>
+    <nav aria-label="Rechtliches">
+      <a href="https://souvea.de/policies/legal-notice">Impressum</a>
+      <a href="https://souvea.de/policies/privacy-policy">Datenschutz</a>
+      <a href="https://souvea.de/policies/terms-of-service">AGB</a>
+      <a href="https://souvea.de/policies/refund-policy">Widerruf</a>
+      <a href="mailto:hallo@souvea.de" data-ph>Kontakt</a>
+      <a href="#" id="cookie-settings">Cookie-Einstellungen</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============================ MITLAUFENDER CTA ========================= -->
+<div class="stickycta" id="sticky" aria-hidden="true">
+  <a class="btn btn--hero" href="#buy3" tabindex="-1">Zum Angebot <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------------------
+     Jahr im Footer
+     --------------------------------------------------------------------- */
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---------------------------------------------------------------------
+     Scroll-Reveal — bei reduzierter Bewegung sofort Endzustand
+     --------------------------------------------------------------------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(reveals, function(el){ io.observe(el); });
+  }
+
+
+  /* ---------------------------------------------------------------------
+     Mitlaufender CTA: sichtbar, sobald das Angebot nach oben aus dem Bild
+     gescrollt ist — und bis ganz unten sichtbar. Das Polster aus
+     body.has-sticky haelt den Footer dabei frei.
+     --------------------------------------------------------------------- */
+  var leiste  = document.getElementById('sticky');
+  var angebot = document.getElementById('offer');
+  if (leiste && angebot) {
+    var knopf = leiste.querySelector('a');
+    var an = false;
+    var setze = function(zeigen){
+      if (zeigen === an) return;
+      an = zeigen;
+      leiste.classList.toggle('is-on', zeigen);
+      leiste.setAttribute('aria-hidden', zeigen ? 'false' : 'true');
+      knopf.tabIndex = zeigen ? 0 : -1;        /* unsichtbar = nicht antabbar */
+      document.body.classList.toggle('has-sticky', zeigen);
+    };
+    var pruefe = function(){
+      setze(angebot.getBoundingClientRect().bottom < 0);
+    };
+    var raf = null;
+    window.addEventListener('scroll', function(){
+      if (raf) return;
+      raf = requestAnimationFrame(function(){ raf = null; pruefe(); });
+    }, { passive: true });
+    window.addEventListener('resize', pruefe, { passive: true });
+    pruefe();
+
+    /* Ziel ist der Kaufbutton des 3er-Packs, nicht der Anfang des
+       Abschnitts: Wer hier klickt, will kaufen und soll danach nicht
+       noch einmal suchen. Darum so weit scrollen, dass der Button knapp
+       ueber der mitlaufenden Leiste steht — ein Sprung auf die
+       Sprungmarke wuerde ihn an den oberen Rand setzen. */
+    var kaufen = document.getElementById('buy3');
+    if (kaufen) {
+      /* Unterkante ist der Hinweis unter dem Button, nicht der Button
+         selbst — so steht das Versprechen "sicher zur Kasse" mit im Bild. */
+      var unten = kaufen.parentNode.querySelector('.offer__secure') || kaufen;
+      knopf.addEventListener('click', function(e){
+        if (e.defaultPrevented || e.button) return;
+        e.preventDefault();
+        /* Am Ziel ist die Leiste immer ausgeblendet — das Angebot steht
+           dann ja im Bild. Ihre Hoehe darf deshalb NICHT eingerechnet
+           werden: sonst muesste nach dem Scrollen noch einmal um genau
+           diesen Betrag nachgerueckt werden, und das ruckelt sichtbar. */
+        var ziel = window.pageYOffset + unten.getBoundingClientRect().bottom
+                 - window.innerHeight + 16;
+        window.scrollTo({ top: Math.max(0, ziel), behavior: reduce ? 'auto' : 'smooth' });
+        kaufen.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Platzhalter-Ansicht:  ?ph=1  markiert alles, was ersetzt werden muss
+     --------------------------------------------------------------------- */
+  try {
+    if (new URLSearchParams(location.search).get('ph') === '1') {
+      document.documentElement.classList.add('show-ph');
+      var n = document.querySelectorAll('[data-ph]').length;
+      var flag = document.createElement('div');
+      flag.className = 'ph-flag';
+      flag.textContent = n + ' Platzhalter zu ersetzen';
+      document.body.appendChild(flag);
+    }
+  } catch (e) { /* URLSearchParams nicht verfuegbar – Ansicht einfach ueberspringen */ }
+})();
+</script>
+<!-- ============================ COOKIE-BANNER ============================
+     Opt-in: Statistik und Marketing bleiben aus, bis zugestimmt wurde.
+     Lade deine Analyse-/Pixel-Skripte NICHT direkt im <head>, sondern
+     erst im Event 'souvea:consent' (siehe Skript am Seitenende), z. B.:
+       document.addEventListener('souvea:consent', function (e) {
+         if (e.detail.statistik) { /* Analytics einbinden */ }
+         if (e.detail.marketing) { /* Meta-/Google-Pixel einbinden */ }
+       });
+     ===================================================================== -->
+<div class="cbanner" id="cbanner" role="dialog" aria-modal="false"
+     aria-labelledby="cb-title" aria-describedby="cb-text" hidden>
+  <div class="cbanner__card">
+    <h2 class="cbanner__title" id="cb-title">Cookies auf souvea.de</h2>
+    <p class="cbanner__text" id="cb-text">
+      Wir nutzen Cookies, damit der Shop funktioniert. Zusätzlich möchten wir
+      verstehen, wie die Seite genutzt wird, und dir passende Werbung zeigen –
+      dafür brauchen wir deine Zustimmung. Du kannst sie jederzeit im Footer
+      wieder ändern. Mehr dazu in der
+      <a href="https://souvea.de/policies/privacy-policy">Datenschutzerklärung</a>.
+    </p>
+
+    <div class="cbanner__prefs" id="cb-prefs" hidden>
+      <div class="cgroup">
+        <input type="checkbox" id="cb-notwendig" checked disabled>
+        <span class="cgroup__txt">
+          <b>Notwendig</b>
+          <span>Warenkorb, Bestellvorgang, Sicherheit. Ohne sie funktioniert der Shop nicht.</span>
+        </span>
+        <span class="cgroup__fix">immer an</span>
+      </div>
+      <div class="cgroup">
+        <input type="checkbox" id="cb-statistik">
+        <span class="cgroup__txt">
+          <b>Statistik</b>
+          <span>Anonyme Auswertung, welche Seiten gelesen werden – damit wir sie verbessern können.</span>
+        </span>
+      </div>
+      <div class="cgroup">
+        <input type="checkbox" id="cb-marketing">
+        <span class="cgroup__txt">
+          <b>Marketing</b>
+          <span>Damit wir dir Werbung zeigen können, die zu dir passt, statt zufälliger Anzeigen.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="cbanner__actions">
+      <button type="button" class="btn btn--primary" data-cb="alle">Alle akzeptieren</button>
+    </div>
+
+    <div class="cbanner__more">
+      <button type="button" class="cbanner__link" id="cb-toggle"
+              aria-expanded="false" aria-controls="cb-prefs">Einstellungen</button>
+      <button type="button" class="cbanner__link" data-cb="auswahl" id="cb-save" hidden>Auswahl speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ COOKIE-LOGIK ============================ -->
+<script>
+(function () {
+  'use strict';
+  var KEY = 'souvea-consent';
+  var VERSION = 1;                 /* hochzaehlen, wenn sich die Zwecke aendern */
+  var banner = document.getElementById('cbanner');
+  if (!banner) return;
+
+  var prefs    = document.getElementById('cb-prefs');
+  var toggle   = document.getElementById('cb-toggle');
+  var saveBtn  = document.getElementById('cb-save');
+  var cStat    = document.getElementById('cb-statistik');
+  var cMark    = document.getElementById('cb-marketing');
+
+  function lies() {
+    try {
+      var roh = localStorage.getItem(KEY);
+      if (!roh) return null;
+      var d = JSON.parse(roh);
+      return (d && d.version === VERSION) ? d : null;
+    } catch (e) { return null; }      /* privater Modus: einfach erneut fragen */
+  }
+
+  function melde(d) {
+    document.dispatchEvent(new CustomEvent('souvea:consent', { detail: {
+      notwendig: true, statistik: !!d.statistik, marketing: !!d.marketing
+    }}));
+  }
+
+  function speichere(statistik, marketing) {
+    var d = { version: VERSION, statistik: statistik, marketing: marketing,
+              zeit: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    schliesse();
+    melde(d);
+  }
+
+  function oeffne(vorhandene) {
+    if (vorhandene) {
+      cStat.checked = !!vorhandene.statistik;
+      cMark.checked = !!vorhandene.marketing;
+      zeigePrefs(true);
+    }
+    banner.hidden = false;
+    document.body.classList.add('has-cbanner');
+    requestAnimationFrame(function () { banner.classList.add('is-in'); });
+  }
+
+  function schliesse() {
+    banner.classList.remove('is-in');
+    document.body.classList.remove('has-cbanner');
+    var fertig = function () { banner.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fertig();
+    else setTimeout(fertig, 300);
+  }
+
+  function zeigePrefs(auf) {
+    prefs.hidden = !auf;
+    saveBtn.hidden = !auf;
+    toggle.setAttribute('aria-expanded', auf ? 'true' : 'false');
+    toggle.textContent = auf ? 'Details ausblenden' : 'Einstellungen';
+  }
+
+  toggle.addEventListener('click', function () {
+    zeigePrefs(prefs.hidden);
+  });
+
+  banner.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-cb]');
+    if (!b) return;
+    var was = b.getAttribute('data-cb');
+    if (was === 'alle')         speichere(true, true);
+    else if (was === 'nur')     speichere(false, false);
+    else if (was === 'auswahl') speichere(cStat.checked, cMark.checked);
+  });
+
+  /* Footer-Link: Entscheidung jederzeit aendern (Pflicht nach DSGVO). */
+  var wieder = document.getElementById('cookie-settings');
+  if (wieder) {
+    wieder.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      oeffne(lies() || { statistik: false, marketing: false });
+      toggle.focus();
+    });
+  }
+
+  var da = lies();
+  if (da) melde(da);                 /* fruehere Zustimmung gilt weiter */
+  else    oeffne(null);
+})();
+</script>
+
+<script>
+/* "Das Angebot" exakt so breit wie die Plakette "Bester Preis" darunter.
+   Rein per CSS geht das nicht: die Plakettenbreite haengt von ihrem eigenen
+   Text ab, also wird die Schriftgroesse nachgemessen. Ohne JS bleibt die
+   Ueberschrift auf der normalen h2-Stufe stehen. */
+(function () {
+  var ueberschrift = document.getElementById('h-offer');
+  var kasten  = ueberschrift && ueberschrift.querySelector('.h-script__fit');
+  var plakette = document.querySelector('#offer .offer__flag');
+  if (!kasten || !plakette) return;
+
+  var passeAn = function () {
+    var ziel = plakette.getBoundingClientRect().width;
+    if (!ziel) return;
+    for (var i = 0; i < 4; i++) {
+      var ist = kasten.getBoundingClientRect().width;
+      if (!ist) return;
+      if (Math.abs(ist - ziel) < 0.5) break;
+      var groesse = parseFloat(getComputedStyle(ueberschrift).fontSize);
+      /* Grenzen, damit ein ungewoehnlich langer Plakettentext die
+         Ueberschrift nicht ins Absurde zieht. */
+      var neu = Math.max(20, Math.min(96, groesse * (ziel / ist)));
+      ueberschrift.style.fontSize = neu.toFixed(2) + 'px';
+    }
+  };
+
+  var t;
+  addEventListener('resize', function () {
+    clearTimeout(t); t = setTimeout(passeAn, 120);
+  });
+  passeAn();
+  /* Webfonts aendern die Textbreite, darum nach dem Laden noch einmal. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(passeAn);
+})();
+</script>
+<script>
+/* "Cyber Week" auf die Breite der Zeile darunter ziehen. Rein per
+   CSS geht das nicht: beide Breiten haengen von ihrem eigenen Text ab. */
+(function () {
+  var oben  = document.querySelector('.annbar__label');
+  var unten = document.querySelector('.annbar__sub');
+  if (!oben || !unten) return;
+
+  var textBreite = function (el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  };
+
+  var passeAn = function () {
+    var ziel = textBreite(unten);
+    if (!ziel) return;
+    for (var i = 0; i < 4; i++) {
+      var ist = textBreite(oben);
+      if (!ist) return;
+      if (Math.abs(ist - ziel) < 0.5) break;
+      var groesse = parseFloat(getComputedStyle(oben).fontSize);
+      /* Grenzen, damit ein geaenderter Untertitel die Zeile nicht
+         ins Absurde zieht. */
+      var neu = Math.max(11, Math.min(34, groesse * (ziel / ist)));
+      oben.style.fontSize = neu.toFixed(2) + 'px';
+    }
+  };
+
+  var t;
+  addEventListener('resize', function () {
+    clearTimeout(t); t = setTimeout(passeAn, 120);
+  });
+  passeAn();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(passeAn);
+})();
+</script>
+<script>
+/* Echte Hoehe der klebenden Angebotsleiste melden, damit Sprungmarken
+   (#offer) nicht unter ihr verschwinden. */
+(function () {
+  var leiste = document.querySelector('.annbar');
+  if (!leiste) return;
+  var melde = function () {
+    document.documentElement.style.setProperty(
+      '--annbar-h', Math.round(leiste.getBoundingClientRect().height) + 'px');
+  };
+  melde();
+  addEventListener('resize', melde);
+  if (window.ResizeObserver) new ResizeObserver(melde).observe(leiste);
+})();
+</script>
+<script>
+/* Bildergalerie in der Angebotskarte. Das Wischen macht der Browser selbst;
+   dieses Skript ergaenzt nur Punkte, Pfeile und Pfeiltasten und liest die
+   aktuelle Position aus der Scroll-Distanz ab. */
+(function () {
+  document.querySelectorAll('[data-shots]').forEach(function (galerie) {
+    var spur  = galerie.querySelector('.shots__track');
+    var bilder = spur ? spur.querySelectorAll('figure') : [];
+    if (!spur || bilder.length < 2) return;
+
+    var punkte = document.createElement('div');
+    punkte.className = 'shots__dots';
+    var knoepfe = [];
+    bilder.forEach(function (_, i) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.className = 'shots__dot';
+      k.setAttribute('aria-label', 'Bild ' + (i + 1) + ' von ' + bilder.length);
+      k.addEventListener('click', function () { zeige(i); });
+      punkte.appendChild(k);
+      knoepfe.push(k);
+    });
+    galerie.appendChild(punkte);
+
+    var pfeil = function (richtung, zeichen, text) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.className = 'shots__nav shots__nav--' + richtung;
+      k.setAttribute('aria-label', text);
+      k.innerHTML = '<span aria-hidden="true">' + zeichen + '</span>';
+      k.addEventListener('click', function () {
+        zeige(aktuell() + (richtung === 'next' ? 1 : -1));
+      });
+      galerie.appendChild(k);
+      return k;
+    };
+    var zurueck = pfeil('prev', '\u2039', 'Vorheriges Bild');
+    var weiter  = pfeil('next', '\u203A', 'Nächstes Bild');
+
+    var aktuell = function () {
+      return Math.round(spur.scrollLeft / spur.clientWidth);
+    };
+    var zeige = function (i) {
+      i = Math.max(0, Math.min(bilder.length - 1, i));
+      spur.scrollTo({ left: i * spur.clientWidth, behavior: 'smooth' });
+    };
+    var markiere = function () {
+      var i = aktuell();
+      knoepfe.forEach(function (k, n) {
+        k.setAttribute('aria-current', n === i ? 'true' : 'false');
+      });
+      zurueck.disabled = i <= 0;
+      weiter.disabled  = i >= bilder.length - 1;
+    };
+
+    var warte;
+    spur.addEventListener('scroll', function () {
+      clearTimeout(warte); warte = setTimeout(markiere, 80);
+    }, { passive: true });
+    spur.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); zeige(aktuell() + 1); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); zeige(aktuell() - 1); }
+    });
+    addEventListener('resize', markiere);
+    markiere();
+  });
+})();
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
