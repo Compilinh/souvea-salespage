@@ -80,7 +80,7 @@
 :root{
   /* --- Farbe: Palette nach dem Vorbild rituals.com.
          Von der Produktseite abgemessen: Creme #FAF9F7, Tinte #1A1919,
-         Taupe #816356 (Vortitel und Textlinks), Salbei #E2EAD7 (Plaketten),
+         Terrakotta #B48473 (Vortitel und Textlinks), Salbei #E2EAD7 (Plaketten),
          Sekundaertext #666666, Haarlinie rgba(26,25,25,.16). --- */
   --sv-paper:      #FAF9F7;   /* Seitenhintergrund */
   --sv-shell:      #FFFFFF;   /* Karten */
@@ -94,19 +94,25 @@
   --sv-text:       #1A1919;   /* Body — Rituals schreibt im vollen Ton */
   --sv-muted:      #666666;   /* Sekundaer — 5,5:1 auf Creme */
 
-  --sv-clay:       #816356;   /* Taupe: Vortitel, Nummern, Textlinks — 5,2:1 */
+  /* Akzentton, vom Kunden gesetzt. 3,1:1 auf der Creme: das haelt die
+     WCAG-Schwelle fuer grosse Schrift (Marker in Ueberschriften, 33px)
+     und fuer Grafik (Icons, Sterne, Fokusring), nicht aber die 4,5:1
+     fuer die kleinen Texte, die ihn ebenfalls tragen — Vortitel und
+     Nummern mit 14px, Textlinks mit 13px. Rituals' eigener Ton lag hier
+     bei #816356 und damit auf 5,2:1. */
+  --sv-clay:       #B48473;
   --sv-cta:        #1A1919;   /* Knoepfe — Weiss darauf 17,5:1 */
   --sv-cta-deep:   #453F3F;   /* Knopf beim Hover */
   --sv-clay-deep:  #6B5248;
   --sv-clay-soft:  #F1EBE7;
-  --sv-sage:       #816356;   /* Wissenschaft / Fakten */
+  --sv-sage:       #B48473;   /* Wissenschaft / Fakten */
   --sv-sage-soft:  #E2EAD7;   /* Salbei — die eine Farbe der Vorlage */
-  --sv-gold:       #816356;   /* Sterne im Taupe, nicht in Gold */
+  --sv-gold:       #B48473;   /* Sterne im Akzentton, nicht in Gold */
   --sv-green:      #1A1919;   /* Haekchen, Ersparnis */
   --sv-red:        #8C3A2E;   /* Streichpreis, Verknappung */
 
   --sv-apricot:    #EFE7E2;   /* Marker, Hero-Pille */
-  --sv-apricot-dp: #816356;
+  --sv-apricot-dp: #B48473;
   /* Angebotsleiste: Tinte mit Weiss, wie die Versandleiste bei Rituals. */
   --sv-annbar:     #1A1919;
   --sv-annbar-ink: #FFFFFF;
@@ -467,7 +473,9 @@ sup{ font-size:.62em; line-height:0; font-weight:600; }
   text-decoration:underline; text-decoration-thickness:2px;
   text-underline-offset:6px; text-decoration-color:transparent;
 }
-.hero h1 sup{ color:var(--sv-muted); }
+/* Das Fussnotenzeichen traegt den Akzentton wie die Zeile darueber.
+   24px bei Schnitt 600 zaehlt als grosse Schrift, dort genuegen 3:1. */
+.hero h1 sup{ color:var(--sv-clay); }
 
 /* Zitat-Balken */
 .hero__rule{
@@ -1070,7 +1078,7 @@ body.has-cbanner .stickycta{ transform:translateY(110%); }
      1. Alles Gesetzte steht in der Garamond, Schnitt 400, mit viel Durchschuss
         (32px auf 24px, 40px auf 32px) und ohne Sperrung. Keine Fettung.
      2. Der Vortitel ist ebenfalls Garamond — 14px, 2px gesperrt, Versalien,
-        im Taupe #816356. Das ist Rituals' Erkennungszeichen.
+        im Akzentton. Das ist Rituals' Erkennungszeichen.
      3. Knoepfe: Tinte #1A1919, Weiss, 14px, 2px gesperrt, Versalien, 48px
         hoch, 2px Radius, eine Kante in derselben Farbe, kein Schatten.
      4. Zweitrangige Handlungen sind keine Knoepfe, sondern unterstrichene
@@ -1149,7 +1157,9 @@ a{ color:var(--sv-clay); text-underline-offset:4px; }
 
 /* 26.7 Kopf und Hero ---------------------------------------------------- */
 .brandbar{ border-bottom:1px solid var(--sv-border-soft); }
-/* Die zweite Zeile steht aufrecht im Taupe statt kursiv unterstrichen. */
+/* Die zweite Zeile steht aufrecht statt kursiv unterstrichen und traegt
+   denselben Akzentton wie alle anderen Hervorhebungen. Mit 38px ist sie
+   grosse Schrift — dort verlangt WCAG AA 3:1, und 3,1:1 haelt das. */
 .hero h1 em{ font-style:normal; color:var(--sv-clay); text-decoration:none; }
 .hero__pill{ background:var(--sv-apricot); color:var(--sv-ink); font-weight:400; }
 .hero__rule{ border-left:1px solid var(--sv-border); padding-left:20px; }
@@ -1227,8 +1237,8 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
 <div class="annbar">
   <div class="wrap annbar__inner">
     <span class="annbar__copy">
-      <span class="annbar__label">Cyber&nbsp;Week</span>
-      <span class="annbar__sub">BIS ZU 25% RABATT</span>
+      <span class="annbar__label">Exklusiv für Leserinnen</span>
+      <span class="annbar__sub">BIS ZU 25 % RABATT</span>
     </span>
   </div>
 </div>
@@ -1258,8 +1268,8 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
       </p>
 
       <p class="hero__box">
-        <strong>Souvea</strong> Alltagsenergie zur Cyber&nbsp;Week –
-        bis zu 25 % günstiger im 3er-Pack.
+        <strong>Dein exklusiver Leserinnen-Vorteil ist aktiv:</strong>
+        Souvea Alltagsenergie bis zu 25 % günstiger im 3er-Pack.
       </p>
     </div>
 
@@ -1350,8 +1360,8 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
     <div class="offers">
       <article class="offer offer--hero">
         <p class="offer__bf" data-ph>
-          <b>Cyber&nbsp;Week</b>
-          <span>BIS ZU 25% RABATT</span>
+          <b>Exklusiv für Leserinnen</b>
+          <span>BIS ZU 25 % RABATT</span>
         </p>
         <span class="offer__flag">Bester Preis · Beliebteste Wahl</span>
         <h3 class="offer__name">Souvea Alltagsenergie · 3er-Pack</h3>
@@ -1479,7 +1489,7 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
   <div class="wrap">
     <div class="align-left" style="margin-bottom:var(--space-md)">
       <p class="eyebrow">Nach der Anwendung</p>
-      <h2 id="h-test" class="marked">Das berichten<br class="br-wide"><span class="hl">unsere Kundinnen</span></h2>
+      <h2 id="h-test" class="marked">Das berichten <br class="br-wide"><span class="hl">unsere Kundinnen</span></h2>
     </div>
 
     <!-- PLATZHALTER: alle vier Zitate, Namen und Altersangaben ersetzen. -->
@@ -2211,8 +2221,9 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
 })();
 </script>
 <script>
-/* "Cyber Week" auf die Breite der Zeile darunter ziehen. Rein per
-   CSS geht das nicht: beide Breiten haengen von ihrem eigenen Text ab. */
+/* Die beiden Zeilen der Leiste auf dieselbe Breite bringen. Rein per CSS
+   geht das nicht: beide Breiten haengen von ihrem eigenen Text ab.
+   Welche Zeile gezogen wird, entscheidet sich aus dem Text selbst. */
 (function () {
   var oben  = document.querySelector('.annbar__label');
   var unten = document.querySelector('.annbar__sub');
@@ -2225,17 +2236,31 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
   };
 
   var passeAn = function () {
-    var ziel = textBreite(unten);
-    if (!ziel) return;
+    /* Erst beide auf ihre natuerliche Groesse zuruecksetzen, sonst misst
+       der naechste Durchlauf die Korrektur des vorigen mit. */
+    oben.style.fontSize = '';
+    unten.style.fontSize = '';
+
+    var breiteOben  = textBreite(oben);
+    var breiteUnten = textBreite(unten);
+    if (!breiteOben || !breiteUnten) return;
+
+    /* Gezogen wird immer die schmalere Zeile auf die breitere. Frueher war
+       das fest die obere — das ging nur auf, solange dort ein kurzes Wort
+       stand. Bei einem langen Aktionstext oben waere sie sonst bis an die
+       Untergrenze geschrumpft und trotzdem zu breit geblieben. */
+    var zu   = breiteOben < breiteUnten ? oben : unten;
+    var ziel = Math.max(breiteOben, breiteUnten);
+
     for (var i = 0; i < 4; i++) {
-      var ist = textBreite(oben);
+      var ist = textBreite(zu);
       if (!ist) return;
       if (Math.abs(ist - ziel) < 0.5) break;
-      var groesse = parseFloat(getComputedStyle(oben).fontSize);
-      /* Grenzen, damit ein geaenderter Untertitel die Zeile nicht
-         ins Absurde zieht. */
-      var neu = Math.max(11, Math.min(34, groesse * (ziel / ist)));
-      oben.style.fontSize = neu.toFixed(2) + 'px';
+      var groesse = parseFloat(getComputedStyle(zu).fontSize);
+      /* Grenzen, damit ein geaenderter Text die Zeile nicht ins
+         Absurde zieht. */
+      var wert = Math.max(11, Math.min(34, groesse * (ziel / ist)));
+      zu.style.fontSize = wert.toFixed(2) + 'px';
     }
   };
 
@@ -2330,8 +2355,6 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
   });
 })();
 </script>
-<!-- Vercel Web Analytics -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
