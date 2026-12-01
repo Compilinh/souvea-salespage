@@ -1222,6 +1222,70 @@ table.cmp tbody td:first-of-type{ color:var(--sv-ink); }
 /* 26.14 Fokus und Fuss -------------------------------------------------- */
 :focus-visible{ outline:2px solid var(--sv-ink); outline-offset:3px; border-radius:2px; }
 .sitefoot a{ color:#FFFFFF; }
+
+/* ===========================================================================
+   27. LESBARKEIT 40+  (01.12.2026)
+   Zielgruppe 42–58: Altersweitsichtigkeit ist die Regel. Der Look bleibt,
+   aber Fliesstext wird groesser, Akzenttext dunkler, Versalien sparsamer.
+   =========================================================================== */
+:root{
+  --sv-step--1: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);       /* 15–16px statt 13–14 */
+  --sv-step-0:  clamp(1.0625rem, 1.03rem + 0.2vw, 1.1875rem);  /* 17–19px statt 16–17 */
+  --sv-step-1:  clamp(1.1875rem, 1.13rem + 0.3vw, 1.3125rem);  /* 19–21px */
+  --sv-clay-text: #8E5F4F;   /* Akzent als Schrift: 5,1:1 statt 3,1:1 */
+}
+body{ line-height:1.6; }
+
+/* Fliesstext, der ueberzeugen soll, in voller Lesegroesse */
+.review p, .faq__body p, .guarantee p, .offer-garantie p,
+.tester__who, .post__name, .cbanner__text{
+  font-size:var(--sv-step-0); line-height:1.6;
+}
+.tester__who{ color:#555; }
+table.cmp{ font-size:var(--sv-step-0); }
+table.cmp thead th{ font-size:15px; letter-spacing:.04em; }
+table.cmp thead th:nth-child(2){ font-size:17px; }
+.review__verified{ font-size:14px; }
+
+/* Akzentfarbe: als Flaeche/Icon/Stern hell, als Schrift dunkel */
+.eyebrow, .reason__num, a, .cbanner__link, .hl, .hero h1 em, .hero h1 sup{
+  color:var(--sv-clay-text);
+}
+.sitefoot a{ color:#FFFFFF; }
+.btn, a.btn{ color:#FFFFFF; }
+.btn--ghost, a.btn--ghost{ color:var(--sv-ink); }
+.btn--ghost:hover{ color:#FFFFFF; }
+
+/* Vortitel: gross genug, kraeftig, kaum gesperrt, in der Grotesk */
+.eyebrow{
+  font-family:var(--sv-font-body);
+  font-size:15px; font-weight:600; letter-spacing:.08em;
+}
+.reason__num{ font-size:16px; font-weight:600; letter-spacing:.06em; }
+
+/* Knoepfe: normale Schreibweise, kraeftig, 17px */
+.btn{
+  font-size:17px; font-weight:600; letter-spacing:.01em; text-transform:none;
+}
+.offer .btn{ font-size:17px; letter-spacing:.01em; font-weight:600; padding:16px 12px; text-transform:none; white-space:nowrap; }
+@media (max-width:360px){ .offer .btn{ font-size:16px; letter-spacing:0; } }
+
+/* Angebot: Beschriftungen lesbar statt Mikro-Versalien */
+.offer__flag{ font-size:13px; font-weight:600; letter-spacing:.06em; }
+.offer__plabel{ font-size:14px; font-weight:600; letter-spacing:.06em; color:#555; }
+.offer__meta{ font-size:15px; letter-spacing:.02em; text-transform:none; color:#555; }
+.offer__lines li{ font-size:16px; }
+.offer__bf b{ font-size:13px; letter-spacing:.08em; }
+.offer__bf span{ font-size:19px; }
+.offer__was{ font-size:16px; }
+.offer__save{ font-size:16px; }
+.offer__secure{ font-size:14px; color:#555; }
+.offer-or{ font-size:14px; letter-spacing:.12em; }
+.annbar__label{ font-weight:600; letter-spacing:.08em; }
+
+/* Kleingedrucktes: nicht unter 14px */
+.note, .rating__txt, .footnotes, .legal, .sitefoot{ font-size:15px; }
+sup{ font-size:.7em; }
 </style>
 </head>
 
