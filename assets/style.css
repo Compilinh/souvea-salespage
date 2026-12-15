@@ -255,7 +255,7 @@ footer nav a,footer nav button{color:var(--muted);background:none;border:0;paddi
 .xo-sub{margin:-4px 0 22px}
 .xo{background:var(--white);border:1px solid var(--clay);border-radius:0;padding:16px;box-shadow:none}
 .xo__top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-.xo__top img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:0}
+.xo__top img{flex:0 0 125px;width:125px;height:125px;object-fit:cover;border-radius:0}
 .xo__ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:1rem;font-weight:600;line-height:1.3}
 .xo__ticks li{display:flex;gap:9px;align-items:flex-start}
 .xo__ticks i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--clay-deep);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
@@ -274,7 +274,7 @@ footer nav a,footer nav button{color:var(--muted);background:none;border:0;paddi
 .xo-opt:has(.xo-tag){margin-top:20px}
 .xo-btn{margin-top:4px;font-size:1.15rem}
 .xo .assure{margin-top:16px}
-@media(max-width:400px){.xo-btn{font-size:1.05rem;padding:18px 10px}.xo{padding:12px}.xo__top img{flex-basis:76px;width:76px;height:76px}.xo-opt{gap:10px;padding:12px}.xo-opt:has(input:checked){padding:11px}}
+@media(max-width:400px){.xo-btn{font-size:1.05rem;padding:18px 10px}.xo{padding:12px}.xo__top img{flex-basis:99px;width:99px;height:99px}.xo-opt{gap:10px;padding:12px}.xo-opt:has(input:checked){padding:11px}}
 
 /* Fotowand: 3 Spalten, alle Bilder gleich groß und quadratisch (15 Bilder = 5 Reihen) */
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:720px;margin:24px auto 0}
@@ -292,3 +292,17 @@ footer nav a,footer nav button{color:var(--muted);background:none;border:0;paddi
 .usp li{display:flex;gap:14px;align-items:flex-start;font-size:1rem;line-height:1.45;color:var(--muted)}
 .usp b{color:var(--ink);font-weight:600}
 .usp__ic{flex:0 0 40px;height:40px;border-radius:50%;background:var(--linen);color:var(--clay-deep);display:flex;align-items:center;justify-content:center}
+/* Hero: Vorteile mit schwarzen Haken */
+.checks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:1.05rem;line-height:1.45;color:var(--ink)}
+.checks li{position:relative;padding-left:32px}
+.checks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.checks sup{font-size:.6em;color:var(--muted)}
+/* Hero: Hinweis auf das Ende der XMAS-Aktion */
+.urgent{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 0;padding:12px 20px;border-radius:999px;background:radial-gradient(120% 160% at 0% 0%,#9E2A2B 0%,#7A1D20 45%,#5A1216 100%);color:#fff;font:600 1.05rem/1.3 var(--body);text-align:center;box-shadow:0 2px 10px rgba(90,18,22,.18)}
+.urgent u{color:#F6E3B4;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.urgent__ic{font-size:1.15rem;line-height:1}
+/* Obere Kaufbox: Optionen im Aufbau der XMAS-Box */
+#f .xo-opt:first-of-type{margin-top:16px}
+#f .bump{margin-top:4px}
+a.urgent{text-decoration:none;cursor:pointer;transition:filter .15s}
+a.urgent:hover{filter:brightness(1.12)}
