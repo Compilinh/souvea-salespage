@@ -306,3 +306,6 @@ footer nav a,footer nav button{color:var(--muted);background:none;border:0;paddi
 #f .bump{margin-top:4px}
 a.urgent{text-decoration:none;cursor:pointer;transition:filter .15s}
 a.urgent:hover{filter:brightness(1.12)}
+/* Löffelbild: kleiner und kreisförmig */
+.rund img{width:240px;height:240px;margin:0 auto;border-radius:50%;object-fit:cover}
+@media(min-width:880px){.rund img{width:340px;height:340px}}
